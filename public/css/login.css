@@ -687,3 +687,52 @@ body {
     font-size: 10px;
   }
 }
+
+/* Fix email and password icon overlapping */
+
+.input-group,
+.form-group,
+.input-wrapper {
+  position: relative;
+}
+
+/* Position the left-side icons */
+.input-group > i,
+.form-group > i,
+.input-wrapper > i {
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+  color: #999;
+}
+
+/* Give text enough space after the icon */
+.input-group input,
+.form-group input,
+.input-wrapper input {
+  padding-left: 48px !important;
+  box-sizing: border-box;
+}
+
+/* Keep password visibility icon on the right */
+.password-toggle,
+.toggle-password,
+.password-eye {
+  position: absolute;
+  right: 17px;
+  left: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Prevent password text from overlapping the eye icon */
+input[type="password"],
+input[type="text"].password-input {
+  padding-right: 48px !important;
+}
