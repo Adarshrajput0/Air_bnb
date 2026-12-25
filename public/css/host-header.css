@@ -1,0 +1,376 @@
+/* =========================================
+   AIRBNB HOST NAVIGATION
+========================================= */
+
+.airbnb-host-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #eeeeee;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.035);
+  backdrop-filter: blur(15px);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.airbnb-host-header * {
+  box-sizing: border-box;
+}
+
+.host-navbar {
+  width: min(1280px, calc(100% - 64px));
+  min-height: 82px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.host-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 7px;
+  color: #ff385c;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.host-brand > i {
+  font-size: 29px;
+}
+
+.host-brand-label {
+  margin-left: 5px;
+  padding-left: 10px;
+  border-left: 1px solid #dedede;
+  color: #555555;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.host-desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  flex: 1;
+}
+
+.host-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 30px 0;
+  color: #555555;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.host-nav-link i {
+  font-size: 14px;
+}
+
+.host-nav-link:hover {
+  color: #ff385c;
+}
+
+.host-nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  left: 0;
+  height: 2px;
+  border-radius: 5px;
+  background: #ff385c;
+  content: "";
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.host-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.host-add-link {
+  color: #ff385c;
+}
+
+/* =========================================
+   PROFILE
+========================================= */
+
+.host-desktop-profile {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 17px;
+}
+
+.host-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.host-user-avatar {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffdce3;
+  border-radius: 50%;
+  background: #fff0f3;
+  color: #ff385c;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.host-user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.host-user-details strong {
+  color: #262626;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.host-user-details span {
+  color: #999999;
+  font-size: 10px;
+}
+
+.host-desktop-profile form {
+  margin: 0;
+}
+
+.host-logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: 1px solid #e7e7e7;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #555555;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.host-logout-button:hover {
+  border-color: #ffd1d9;
+  background: #fff3f5;
+  color: #ff385c;
+}
+
+.host-login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 21px;
+  border-radius: 30px;
+  background: #ff385c;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.host-login-button:hover {
+  background: #e31c5f;
+}
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.host-mobile-toggle {
+  display: none;
+  width: 43px;
+  height: 43px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e8e8e8;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #333333;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+.host-mobile-menu {
+  display: none;
+}
+
+.host-mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.host-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border-radius: 11px;
+  color: #444444;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.host-mobile-link i {
+  width: 20px;
+  color: #ff385c;
+}
+
+.host-mobile-link:hover {
+  background: #fff1f3;
+  color: #ff385c;
+}
+
+.host-mobile-account {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 13px;
+  padding-top: 17px;
+  border-top: 1px solid #eeeeee;
+}
+
+.host-mobile-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 12px;
+}
+
+.host-mobile-logout {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: none;
+  border-radius: 11px;
+  background: #fff1f2;
+  color: #dc3545;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .host-navbar {
+    width: calc(100% - 40px);
+    gap: 17px;
+  }
+
+  .host-desktop-nav {
+    gap: 15px;
+  }
+
+  .host-nav-link {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .host-brand {
+    font-size: 22px;
+  }
+
+  .host-user-details {
+    display: none;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 850px) {
+  .host-navbar {
+    min-height: 72px;
+    width: calc(100% - 32px);
+  }
+
+  .host-desktop-nav,
+  .host-desktop-profile {
+    display: none;
+  }
+
+  .host-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .host-mobile-menu {
+    display: none;
+    width: 100%;
+    padding: 0 20px 20px;
+    border-top: 1px solid #f0f0f0;
+    background: #ffffff;
+  }
+
+  .host-mobile-menu.host-menu-open {
+    display: block;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+  .host-navbar {
+    min-height: 65px;
+    width: calc(100% - 25px);
+  }
+
+  .host-brand {
+    font-size: 21px;
+  }
+
+  .host-brand > i {
+    font-size: 25px;
+  }
+
+  .host-brand-label {
+    font-size: 9px;
+  }
+}

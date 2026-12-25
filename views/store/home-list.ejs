@@ -1,0 +1,505 @@
+<%- include('../partials/head', { pageTitle: 'Explore Stays | Airbnb' }) %>
+
+<style>
+  .property-gallery {
+    position: relative;
+    width: 100%;
+    height: 256px;
+    overflow: hidden;
+    background: #f3f4f6;
+  }
+
+  .property-gallery-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .property-gallery:hover .property-gallery-slide[style*="display: block"] {
+    transform: scale(1.025);
+  }
+
+  .gallery-navigation {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #222;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .property-gallery:hover .gallery-navigation,
+  .gallery-navigation:focus-visible {
+    opacity: 1;
+  }
+
+  .gallery-prev {
+    left: 12px;
+  }
+
+  .gallery-next {
+    right: 12px;
+  }
+
+  .gallery-navigation:hover {
+    background: #ff385c;
+    color: white;
+  }
+
+  .gallery-counter {
+    position: absolute;
+    bottom: 13px;
+    right: 13px;
+    z-index: 5;
+    padding: 7px 11px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .gallery-dots {
+    position: absolute;
+    bottom: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .gallery-dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .gallery-dot.active {
+    width: 17px;
+    border-radius: 10px;
+    background: white;
+  }
+
+  @media (max-width: 768px) {
+    .property-gallery {
+      height: 240px;
+    }
+
+    .gallery-navigation {
+      opacity: 1;
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .property-gallery {
+      height: 230px;
+    }
+  }
+
+  @media (hover: none) {
+    .gallery-navigation {
+      opacity: 1;
+    }
+  }
+</style>
+
+<body class="min-h-screen bg-gradient-to-b from-rose-50 via-white to-gray-50 font-sans">
+
+  <!-- HEADER -->
+  <%- include('../partials/header', {
+    isLoggedIn: isLoggedIn,
+    user: user
+  }) %>
+
+  <main class="min-h-screen">
+
+    <!-- HERO SECTION -->
+    <section class="flex flex-col items-center pt-24 pb-12 px-5 text-center">
+
+      <span class="mb-5 px-5 py-2 rounded-full bg-rose-100 text-rose-600 text-sm font-bold">
+        <i class="fa-solid fa-house mr-2"></i>
+        FIND YOUR PERFECT STAY
+      </span>
+
+      <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 tracking-tight max-w-4xl leading-tight">
+        Find a place you'll
+        <span class="text-rose-500">love to stay.</span>
+      </h1>
+
+      <p class="mt-5 text-lg text-gray-500 max-w-2xl leading-relaxed">
+        Discover amazing homes, comfortable stays and unforgettable experiences.
+        Your next adventure starts here.
+      </p>
+
+      <a href="#property-listings"
+        class="mt-8 inline-flex items-center gap-3 px-8 py-4 rounded-full bg-rose-500 text-white font-bold shadow-lg hover:bg-rose-600 hover:-translate-y-1 transition duration-300">
+        Explore Properties
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+    </section>
+
+    <!-- PROPERTY LISTINGS -->
+    <section id="property-listings" class="max-w-7xl mx-auto px-6 pb-20">
+
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
+
+        <div>
+          <p class="text-rose-500 font-bold text-sm tracking-widest uppercase">
+            Handpicked for you
+          </p>
+
+          <h2 class="text-3xl font-extrabold text-gray-900 mt-2">
+            Explore our stays
+          </h2>
+
+          <p class="text-gray-500 mt-2">
+            Find your next home away from home.
+          </p>
+        </div>
+
+        <a href="/homes"
+          class="text-rose-500 font-bold hover:text-rose-700 transition">
+          View all properties
+          <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+
+      </div>
+
+      <% if (typeof registeredHomes !== 'undefined' && registeredHomes.length > 0) { %>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+          <% registeredHomes.forEach(home => { %>
+
+            <%
+              // Support both new multi-photo properties and old properties.
+              const propertyPhotos =
+                Array.isArray(home.photos) && home.photos.length > 0
+                  ? home.photos
+                  : home.photo
+                    ? [home.photo]
+                    : [];
+            %>
+
+            <article class="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+
+              <!-- MULTI-PHOTO PROPERTY GALLERY -->
+              <div class="property-gallery" data-property-gallery>
+
+                <% if (propertyPhotos.length > 0) { %>
+
+                  <% propertyPhotos.forEach((photo, index) => { %>
+
+                    <img
+                      src="<%= photo %>"
+                      alt="<%= home.houseName || 'Property' %> - Photo <%= index + 1 %>"
+                      class="property-gallery-slide"
+                      style="display: <%= index === 0 ? 'block' : 'none' %>;"
+                      loading="<%= index === 0 ? 'eager' : 'lazy' %>"
+                    >
+
+                  <% }) %>
+
+                  <% if (propertyPhotos.length > 1) { %>
+
+                    <!-- PREVIOUS BUTTON -->
+                    <button
+                      type="button"
+                      class="gallery-navigation gallery-prev"
+                      data-gallery-prev
+                      aria-label="Previous property photo"
+                    >
+                      <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <!-- NEXT BUTTON -->
+                    <button
+                      type="button"
+                      class="gallery-navigation gallery-next"
+                      data-gallery-next
+                      aria-label="Next property photo"
+                    >
+                      <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <!-- IMAGE COUNTER -->
+                    <span class="gallery-counter" data-gallery-counter>
+                      1 / <%= propertyPhotos.length %>
+                    </span>
+
+                    <!-- IMAGE DOTS -->
+                    <div class="gallery-dots">
+
+                      <% propertyPhotos.forEach((photo, index) => { %>
+
+                        <button
+                          type="button"
+                          class="gallery-dot <%= index === 0 ? 'active' : '' %>"
+                          data-gallery-dot="<%= index %>"
+                          aria-label="Show photo <%= index + 1 %>"
+                        ></button>
+
+                      <% }) %>
+
+                    </div>
+
+                  <% } %>
+
+                <% } else { %>
+
+                  <div class="w-full h-full flex items-center justify-center text-gray-400">
+                    <i class="fa-solid fa-house text-5xl"></i>
+                  </div>
+
+                <% } %>
+
+                <!-- PRICE -->
+                <div class="absolute top-4 right-4 px-4 py-2 rounded-full bg-white/95 backdrop-blur text-gray-900 text-sm font-bold shadow">
+                  ₹<%= Number(home.price || 0).toLocaleString('en-IN') %>
+                  <span class="text-gray-500 font-normal">/ night</span>
+                </div>
+
+                <!-- FEATURED BADGE -->
+                <span class="absolute top-4 left-4 px-3 py-2 rounded-full bg-white text-rose-500 text-xs font-bold shadow">
+                  <i class="fa-solid fa-heart mr-1"></i>
+                  Popular Stay
+                </span>
+
+              </div>
+
+              <!-- PROPERTY DETAILS -->
+              <div class="p-5">
+
+                <div class="flex items-start justify-between gap-3">
+
+                  <h3 class="text-xl font-bold text-gray-900 group-hover:text-rose-500 transition">
+                    <%= home.houseName || 'Beautiful Property' %>
+                  </h3>
+
+                  <span class="flex items-center gap-1 text-sm font-semibold text-gray-800 whitespace-nowrap">
+                    <i class="fa-solid fa-star text-yellow-400"></i>
+                    <%= home.rating || 'New' %>
+                  </span>
+
+                </div>
+
+                <!-- LOCATION -->
+                <p class="mt-2 text-sm text-gray-500">
+                  <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>
+                  <%= home.location || 'Location unavailable' %>
+                </p>
+
+                <!-- PROPERTY TYPE -->
+                <div class="flex flex-wrap gap-2 mt-4">
+
+                  <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-semibold">
+                    <i class="fa-solid fa-house mr-1"></i>
+                    <%= home.propertytype || 'Property' %>
+                  </span>
+
+                  <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-semibold">
+                    <i class="fa-solid fa-users mr-1"></i>
+                    <%= home.maxguest || 1 %> Guests
+                  </span>
+
+                </div>
+
+                <!-- DESCRIPTION -->
+                <p class="mt-4 text-sm text-gray-500 leading-relaxed line-clamp-2">
+                  <%= home.description || 'Enjoy a comfortable and memorable stay at this property.' %>
+                </p>
+
+                <!-- DIVIDER -->
+                <div class="border-t border-gray-100 my-5"></div>
+
+                <!-- VIEW DETAILS -->
+                <div class="flex items-center justify-between gap-3">
+
+                  <a
+                    href="/homes/<%= home._id %>"
+                    class="flex-1 text-center px-4 py-3 rounded-xl bg-rose-500 text-white text-sm font-bold hover:bg-rose-600 transition shadow-sm"
+                  >
+                    View Details
+                    <i class="fa-solid fa-arrow-right ml-1"></i>
+                  </a>
+
+                </div>
+
+                <!-- FAVOURITE -->
+                <div class="mt-4">
+                  <%- include('../partials/favourite', { home: home }) %>
+                </div>
+
+              </div>
+
+            </article>
+
+          <% }) %>
+
+        </div>
+
+      <% } else { %>
+
+        <!-- EMPTY STATE -->
+        <div class="bg-white rounded-3xl border border-gray-100 shadow-sm text-center py-20 px-6">
+
+          <div class="w-20 h-20 mx-auto rounded-full bg-rose-50 flex items-center justify-center text-rose-500 text-3xl">
+            <i class="fa-solid fa-house-circle-xmark"></i>
+          </div>
+
+          <h3 class="mt-6 text-2xl font-bold text-gray-900">
+            No properties available yet
+          </h3>
+
+          <p class="mt-3 text-gray-500">
+            We're preparing some wonderful stays. Please check back soon!
+          </p>
+
+          <a href="/"
+            class="inline-block mt-7 px-7 py-3 bg-rose-500 text-white rounded-full font-bold hover:bg-rose-600 transition">
+            Back to Home
+          </a>
+
+        </div>
+
+      <% } %>
+
+    </section>
+
+    <!-- BOTTOM BANNER -->
+    <section class="max-w-7xl mx-auto px-6 pb-20">
+
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-rose-500 to-pink-500 p-10 md:p-16 text-center text-white">
+
+        <div class="relative z-10">
+
+          <h2 class="text-3xl md:text-4xl font-extrabold">
+            Your next adventure awaits.
+          </h2>
+
+          <p class="mt-4 text-rose-50 text-lg">
+            Discover beautiful places and create unforgettable memories.
+          </p>
+
+          <a href="/homes"
+            class="inline-flex items-center gap-2 mt-8 px-8 py-3 bg-white text-rose-500 rounded-full font-bold hover:bg-rose-50 transition">
+            Find Your Stay
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- PROPERTY GALLERY JAVASCRIPT -->
+  <script>
+    document.querySelectorAll("[data-property-gallery]").forEach((gallery) => {
+
+      const images = gallery.querySelectorAll(".property-gallery-slide");
+      const prevButton = gallery.querySelector("[data-gallery-prev]");
+      const nextButton = gallery.querySelector("[data-gallery-next]");
+      const counter = gallery.querySelector("[data-gallery-counter]");
+      const dots = gallery.querySelectorAll("[data-gallery-dot]");
+
+      if (images.length <= 1) return;
+
+      let currentIndex = 0;
+
+      function showImage(index) {
+
+        currentIndex = (index + images.length) % images.length;
+
+        images.forEach((image, imageIndex) => {
+          image.style.display = imageIndex === currentIndex ? "block" : "none";
+        });
+
+        if (counter) {
+          counter.textContent = `${currentIndex + 1} / ${images.length}`;
+        }
+
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === currentIndex);
+        });
+
+      }
+
+      if (prevButton) {
+        prevButton.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          showImage(currentIndex - 1);
+        });
+      }
+
+      if (nextButton) {
+        nextButton.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          showImage(currentIndex + 1);
+        });
+      }
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          showImage(index);
+        });
+      });
+
+      // Mobile swipe support
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      gallery.addEventListener("touchstart", (event) => {
+        touchStartX = event.changedTouches[0].screenX;
+      }, { passive: true });
+
+      gallery.addEventListener("touchend", (event) => {
+
+        touchEndX = event.changedTouches[0].screenX;
+
+        const difference = touchStartX - touchEndX;
+
+        if (Math.abs(difference) < 40) return;
+
+        if (difference > 0) {
+          showImage(currentIndex + 1);
+        } else {
+          showImage(currentIndex - 1);
+        }
+
+      }, { passive: true });
+
+    });
+  </script>
+
+</body>
+</html>

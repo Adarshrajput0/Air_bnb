@@ -1,0 +1,1175 @@
+<%- include('../partials/head', { pageTitle: home.houseName + ' | Airbnb' }) %>
+
+<%
+  const property = home;
+  const price = Number(property.price || 0);
+  const guestLimit = Math.max(1, Number(property.maxguest || 1));
+  const loggedIn = typeof isLoggedIn !== 'undefined' && isLoggedIn;
+  const currentUser = typeof user !== 'undefined' ? user : null;
+
+  const propertyPhotos = (
+    property.photos && property.photos.length
+      ? property.photos
+      : property.photo
+        ? [property.photo]
+        : []
+  );
+
+  const location = property.location || 'Location unavailable';
+  const propertyType = property.propertytype || 'Rental property';
+%>
+
+<body class="property-detail-page">
+
+  <%- include('../partials/header', {
+    isLoggedIn: loggedIn,
+    user: currentUser
+  }) %>
+
+  <main class="property-main">
+
+    <div class="property-container">
+
+      <!-- BREADCRUMB -->
+      <nav class="property-breadcrumb" aria-label="Breadcrumb">
+        <a href="/homes">Home</a>
+        <span>/</span>
+        <a href="/homes">Explore stays</a>
+        <span>/</span>
+        <span class="current"><%= property.houseName %></span>
+      </nav>
+
+      <!-- PROPERTY HEADER -->
+      <section class="property-heading">
+
+        <div class="property-heading-info">
+          <h1><%= property.houseName %></h1>
+
+          <div class="property-meta">
+
+            <% if (property.rating) { %>
+              <span>
+                <i class="fa-solid fa-star"></i>
+                <%= property.rating %>
+              </span>
+              <span class="meta-dot">·</span>
+            <% } %>
+
+            <span>
+              <i class="fa-solid fa-location-dot"></i>
+              <%= location %>
+            </span>
+
+            <span class="meta-dot">·</span>
+
+            <span><%= propertyType %></span>
+
+          </div>
+        </div>
+
+        <div class="property-heading-actions">
+          <%- include('../partials/favourite', { home: property }) %>
+        </div>
+
+      </section>
+
+
+      <!-- PHOTO GALLERY -->
+      <section class="property-gallery">
+
+        <% if (propertyPhotos.length > 0) { %>
+
+          <div class="gallery-grid">
+
+            <button
+              type="button"
+              class="gallery-main"
+              data-gallery-index="0"
+              aria-label="View main property photo"
+            >
+              <img
+                src="<%= propertyPhotos[0] %>"
+                alt="<%= property.houseName %> main photo"
+              >
+            </button>
+
+            <div class="gallery-side">
+
+              <% for (let i = 1; i < Math.min(propertyPhotos.length, 5); i++) { %>
+
+                <button
+                  type="button"
+                  class="gallery-small"
+                  data-gallery-index="<%= i %>"
+                  aria-label="View property photo <%= i + 1 %>"
+                >
+                  <img
+                    src="<%= propertyPhotos[i] %>"
+                    alt="<%= property.houseName %> photo <%= i + 1 %>"
+                  >
+
+                  <% if (i === 4 && propertyPhotos.length > 5) { %>
+                    <span class="more-photos-overlay">
+                      +<%= propertyPhotos.length - 5 %> photos
+                    </span>
+                  <% } %>
+
+                </button>
+
+              <% } %>
+
+              <% if (propertyPhotos.length === 1) { %>
+                <div class="gallery-placeholder">
+                  <i class="fa-solid fa-images"></i>
+                  <span>More photos coming soon</span>
+                </div>
+              <% } %>
+
+            </div>
+
+          </div>
+
+          <% if (propertyPhotos.length > 1) { %>
+            <button type="button" class="show-photos-btn" id="showAllPhotos">
+              <i class="fa-regular fa-images"></i>
+              Show all <%= propertyPhotos.length %> photos
+            </button>
+          <% } %>
+
+        <% } else { %>
+
+          <div class="no-property-photo">
+            <i class="fa-solid fa-house"></i>
+            <p>No property photos available</p>
+          </div>
+
+        <% } %>
+
+      </section>
+
+
+      <!-- MAIN PROPERTY CONTENT -->
+      <section class="property-layout">
+
+        <!-- LEFT SIDE -->
+        <div class="property-information">
+
+          <!-- PROPERTY INTRODUCTION -->
+          <div class="property-introduction">
+
+            <div>
+              <h2>Stay at <%= property.houseName %></h2>
+
+              <p>
+                Up to <%= guestLimit %>
+                <%= guestLimit === 1 ? 'guest' : 'guests' %>
+                <span>·</span>
+                <%= propertyType %>
+              </p>
+            </div>
+
+            <div class="property-icon">
+              <i class="fa-solid fa-house"></i>
+            </div>
+
+          </div>
+
+
+          <!-- HIGHLIGHTS -->
+          <div class="property-highlights">
+
+            <div class="highlight-item">
+              <div class="highlight-icon">
+                <i class="fa-solid fa-house"></i>
+              </div>
+
+              <div>
+                <h3>Comfortable accommodation</h3>
+                <p><%= propertyType %></p>
+              </div>
+            </div>
+
+            <div class="highlight-item">
+              <div class="highlight-icon">
+                <i class="fa-solid fa-users"></i>
+              </div>
+
+              <div>
+                <h3>Guest capacity</h3>
+                <p>Up to <%= guestLimit %> guests</p>
+              </div>
+            </div>
+
+            <div class="highlight-item">
+              <div class="highlight-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+
+              <div>
+                <h3>Property location</h3>
+                <p><%= location %></p>
+              </div>
+            </div>
+
+          </div>
+
+
+          <!-- ABOUT THE PROPERTY -->
+          <section class="property-section">
+
+            <h2>About this place</h2>
+
+            <p class="property-description">
+              <%= property.description || 'Experience a comfortable and relaxing stay at this property. Explore the property details and make your reservation to enjoy your visit.' %>
+            </p>
+
+          </section>
+
+
+          <!-- PROPERTY DETAILS -->
+          <section class="property-section">
+
+            <h2>What this property offers</h2>
+
+            <div class="details-grid">
+
+              <div class="detail-card">
+                <div class="detail-icon">
+                  <i class="fa-solid fa-bed"></i>
+                </div>
+
+                <div>
+                  <h3>Property type</h3>
+                  <p><%= propertyType %></p>
+                </div>
+              </div>
+
+              <div class="detail-card">
+                <div class="detail-icon">
+                  <i class="fa-solid fa-user-group"></i>
+                </div>
+
+                <div>
+                  <h3>Maximum guests</h3>
+                  <p><%= guestLimit %> guests</p>
+                </div>
+              </div>
+
+              <div class="detail-card">
+                <div class="detail-icon">
+                  <i class="fa-solid fa-indian-rupee-sign"></i>
+                </div>
+
+                <div>
+                  <h3>Price per night</h3>
+                  <p>₹<%= price.toLocaleString('en-IN') %></p>
+                </div>
+              </div>
+
+              <div class="detail-card">
+                <div class="detail-icon">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <div>
+                  <h3>Location</h3>
+                  <p><%= location %></p>
+                </div>
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- LOCATION -->
+          <section class="property-section location-section">
+
+            <h2>Where you'll be</h2>
+
+            <div class="location-card">
+              <div class="location-card-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+
+              <div>
+                <h3><%= location %></h3>
+                <p>Explore the property's surrounding location.</p>
+              </div>
+            </div>
+
+          </section>
+
+        </div>
+
+
+        <!-- RIGHT BOOKING CARD -->
+
+        <!-- RIGHT BOOKING CARD -->
+<aside class="booking-sidebar">
+
+  <div class="booking-card">
+
+    <!-- PRICE -->
+    <div class="booking-price-header">
+      <div>
+        <span class="booking-price">
+          ₹<%= price.toLocaleString('en-IN') %>
+        </span>
+        <span class="booking-price-unit"> / night</span>
+      </div>
+
+      <% if (property.rating) { %>
+        <span class="booking-rating">
+          <i class="fa-solid fa-star"></i>
+          <%= property.rating %>
+        </span>
+      <% } %>
+    </div>
+
+    <% if (loggedIn) { %>
+
+      <form id="bookingForm">
+
+        <input
+          type="hidden"
+          name="homeId"
+          value="<%= property._id %>"
+        >
+
+        <!-- DATES -->
+        <div class="booking-input-wrapper">
+
+          <div class="booking-date-grid">
+
+            <div class="booking-field">
+              <label for="checkIn">CHECK-IN</label>
+              <input
+                type="date"
+                name="checkIn"
+                id="checkIn"
+                required
+              >
+            </div>
+
+            <div class="booking-field">
+              <label for="checkOut">CHECK-OUT</label>
+              <input
+                type="date"
+                name="checkOut"
+                id="checkOut"
+                required
+              >
+            </div>
+
+          </div>
+
+          <!-- GUESTS -->
+          <div class="booking-field guest-field">
+            <label for="guests">GUESTS</label>
+
+            <select name="guests" id="guests" required>
+              <% for (let i = 1; i <= guestLimit; i++) { %>
+                <option value="<%= i %>">
+                  <%= i %> <%= i === 1 ? 'guest' : 'guests' %>
+                </option>
+              <% } %>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- CHECK AVAILABILITY -->
+        <button
+          type="button"
+          class="check-availability-button"
+          id="checkAvailabilityButton"
+        >
+          <i class="fa-solid fa-calendar-check"></i>
+          Check availability
+        </button>
+
+        <!-- AVAILABILITY MESSAGE -->
+        <div
+          class="availability-result"
+          id="availabilityResult"
+          role="status"
+          aria-live="polite"
+        >
+          <h3 id="availabilityTitle"></h3>
+          <p id="availabilityMessage"></p>
+        </div>
+
+        <!-- PRICE BREAKDOWN -->
+        <div
+          class="booking-price-breakdown"
+          id="priceBreakdown"
+        >
+
+          <h3 class="price-breakdown-title">
+            Your price summary
+          </h3>
+
+          <div class="price-breakdown-row">
+            <span id="nightlyPriceLabel">
+              ₹<%= price.toLocaleString('en-IN') %> × 0 nights
+            </span>
+            <span id="nightlyPriceTotal">₹0</span>
+          </div>
+
+          <div class="price-breakdown-total">
+            <span>Total</span>
+            <span id="bookingTotal">₹0</span>
+          </div>
+
+        </div>
+
+        <!-- RESERVE BUTTON -->
+        <button
+          type="submit"
+          class="reserve-button"
+          id="reserveButton"
+          disabled
+        >
+          <span>Reserve and Pay</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <p class="booking-note">
+          You won't be charged until you complete payment.
+        </p>
+
+        <p
+          class="booking-error"
+          id="bookingError"
+          role="alert"
+        ></p>
+
+      </form>
+
+    <% } else { %>
+
+      <a href="/login" class="reserve-button login-reserve-button">
+        Log in to reserve
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+      <p class="booking-note">
+        Sign in to check availability and reserve this property.
+      </p>
+
+    <% } %>
+
+    <!-- CHECK-IN INFORMATION -->
+    <div class="booking-policy">
+      <div class="booking-policy-icon">
+        <i class="fa-regular fa-clock"></i>
+      </div>
+
+      <div>
+        <h4>Check-in & check-out</h4>
+        <p>Check-in after 3:00 PM</p>
+        <p>Check-out before 11:00 AM</p>
+      </div>
+    </div>
+
+    <!-- CANCELLATION INFORMATION -->
+    <div class="booking-policy">
+      <div class="booking-policy-icon">
+        <i class="fa-solid fa-calendar-xmark"></i>
+      </div>
+
+      <div>
+        <h4>Cancellation policy</h4>
+        <p>Review the cancellation terms before completing your reservation.</p>
+      </div>
+    </div>
+
+    <!-- SECURITY -->
+    <div class="booking-security">
+      <i class="fa-solid fa-shield-halved"></i>
+      Secure booking experience
+    </div>
+
+  </div>
+
+</aside>
+       
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- PHOTO LIGHTBOX -->
+  <div class="photo-lightbox" id="photoLightbox" aria-hidden="true">
+
+    <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Close photos">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <button type="button" class="lightbox-arrow lightbox-prev" id="prevPhoto" aria-label="Previous photo">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="lightbox-content">
+      <img id="lightboxImage" src="" alt="Property photo">
+      <p id="lightboxCounter"></p>
+    </div>
+
+    <button type="button" class="lightbox-arrow lightbox-next" id="nextPhoto" aria-label="Next photo">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+  </div>
+
+
+  <!-- RAZORPAY CHECKOUT LIBRARY -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+
+  <!-- PAGE JAVASCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      // ==========================================
+      // BOOKING FORM ELEMENTS
+      // ==========================================
+
+      const checkIn = document.getElementById("checkIn");
+      const checkOut = document.getElementById("checkOut");
+      const bookingForm = document.getElementById("bookingForm");
+
+      const reserveButton = document.getElementById("reserveButton");
+      const bookingError = document.getElementById("bookingError");
+
+
+      // ==========================================
+      // DATE VALIDATION
+      // ==========================================
+
+      if (checkIn && checkOut) {
+
+        const today = new Date();
+
+        const localToday = new Date(
+          today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        checkIn.min = localToday;
+        checkOut.min = localToday;
+
+        checkIn.addEventListener("change", () => {
+
+          if (!checkIn.value) return;
+
+          const nextDay = new Date(checkIn.value + "T00:00:00");
+
+          nextDay.setDate(nextDay.getDate() + 1);
+
+          const minimumCheckout = [
+            nextDay.getFullYear(),
+            String(nextDay.getMonth() + 1).padStart(2, "0"),
+            String(nextDay.getDate()).padStart(2, "0")
+          ].join("-");
+
+          checkOut.min = minimumCheckout;
+
+          if (checkOut.value && checkOut.value < minimumCheckout) {
+            checkOut.value = "";
+          }
+
+        });
+
+      }
+
+
+      // ==========================================
+      // RAZORPAY BOOKING INTEGRATION
+      // ==========================================
+
+      if (bookingForm) {
+
+        bookingForm.addEventListener("submit", async (event) => {
+
+          // Stop normal form submission.
+          // This prevents the browser from displaying JSON.
+          event.preventDefault();
+
+          if (!bookingForm.reportValidity()) {
+            return;
+          }
+
+          // Additional date validation
+          if (checkOut.value <= checkIn.value) {
+
+            alert("Check-out date must be after check-in date.");
+
+            return;
+          }
+
+          const originalButtonHTML = reserveButton.innerHTML;
+
+          // Display loading state
+          reserveButton.disabled = true;
+          reserveButton.innerHTML = `
+            <span>Processing...</span>
+            <i class="fa-solid fa-spinner fa-spin"></i>
+          `;
+
+          if (bookingError) {
+            bookingError.style.display = "none";
+            bookingError.textContent = "";
+          }
+
+          try {
+
+            // --------------------------------------
+            // 1. SEND BOOKING REQUEST TO BACKEND
+            // --------------------------------------
+
+            const formData = new FormData(bookingForm);
+
+            const bookingData = Object.fromEntries(
+              formData.entries()
+            );
+
+            const response = await fetch("/bookings", {
+
+              method: "POST",
+
+              credentials: "same-origin",
+
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+
+              body: JSON.stringify(bookingData)
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+              throw new Error(
+                data.message || "Unable to create booking."
+              );
+            }
+
+
+            // --------------------------------------
+            // 2. CHECK RAZORPAY LIBRARY
+            // --------------------------------------
+
+            if (typeof window.Razorpay === "undefined") {
+              throw new Error(
+                "Razorpay Checkout could not be loaded. Please refresh the page."
+              );
+            }
+
+
+            // --------------------------------------
+            // 3. CONFIGURE RAZORPAY CHECKOUT
+            // --------------------------------------
+
+            const options = {
+
+              key: data.key,
+
+              amount: data.order.amount,
+
+              currency: data.order.currency,
+
+              name: "Airbnb",
+
+              description: data.property.description,
+
+              order_id: data.order.id,
+
+              prefill: {
+                name: data.customer.name,
+                email: data.customer.email
+              },
+
+              theme: {
+                color: "#FF385C"
+              },
+
+              modal: {
+
+                ondismiss: function () {
+
+                  reserveButton.disabled = false;
+
+                  reserveButton.innerHTML = originalButtonHTML;
+
+                }
+
+              },
+
+
+              // ------------------------------------
+              // 4. PAYMENT SUCCESS HANDLER
+              // ------------------------------------
+
+              handler: async function (paymentResponse) {
+
+                reserveButton.disabled = true;
+
+                reserveButton.innerHTML = `
+                  <span>Verifying payment...</span>
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                `;
+
+                try {
+
+                  // Verify payment on backend
+                  const verifyResponse = await fetch(
+                    "/bookings/verify-payment",
+                    {
+
+                      method: "POST",
+
+                      credentials: "same-origin",
+
+                      headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                      },
+
+                      body: JSON.stringify(paymentResponse)
+
+                    }
+                  );
+
+                  const verifyData = await verifyResponse.json();
+
+                  if (!verifyResponse.ok || !verifyData.success) {
+
+                    throw new Error(
+                      verifyData.message ||
+                      "Payment verification failed."
+                    );
+
+                  }
+
+                  // Payment successful
+                  alert(
+                    "Payment successful! Your booking has been submitted."
+                  );
+
+                  window.location.href =
+                    verifyData.redirectUrl || "/bookings";
+
+                } catch (verificationError) {
+
+                  console.error(
+                    "Payment verification error:",
+                    verificationError
+                  );
+
+                  alert(
+                    verificationError.message ||
+                    "Unable to verify payment. Please contact support if money was deducted."
+                  );
+
+                  reserveButton.disabled = false;
+
+                  reserveButton.innerHTML = originalButtonHTML;
+
+                }
+
+              }
+
+            };
+
+
+            // --------------------------------------
+            // 5. CREATE RAZORPAY CHECKOUT
+            // --------------------------------------
+
+            const razorpayCheckout = new Razorpay(options);
+
+
+            // --------------------------------------
+            // 6. HANDLE PAYMENT FAILURE
+            // --------------------------------------
+
+            razorpayCheckout.on("payment.failed", function (response) {
+
+              console.error(
+                "Razorpay payment failed:",
+                response.error
+              );
+
+              alert(
+                response.error.description ||
+                "Payment failed. Please try again."
+              );
+
+              reserveButton.disabled = false;
+
+              reserveButton.innerHTML = originalButtonHTML;
+
+            });
+
+
+            // --------------------------------------
+            // 7. OPEN RAZORPAY PAYMENT WINDOW
+            // --------------------------------------
+
+            razorpayCheckout.open();
+
+          } catch (error) {
+
+            console.error("Booking Error:", error);
+
+            if (bookingError) {
+
+              bookingError.textContent =
+                error.message || "Something went wrong.";
+
+              bookingError.style.display = "block";
+
+            } else {
+
+              alert(error.message || "Unable to process booking.");
+
+            }
+
+            reserveButton.disabled = false;
+
+            reserveButton.innerHTML = originalButtonHTML;
+
+          }
+
+        });
+
+      }
+
+
+      // ==========================================
+      // PHOTO GALLERY / LIGHTBOX
+      // ==========================================
+
+      const photos = <%- JSON.stringify(propertyPhotos) %>;
+
+      const lightbox = document.getElementById("photoLightbox");
+
+      const lightboxImage = document.getElementById("lightboxImage");
+
+      const lightboxCounter = document.getElementById("lightboxCounter");
+
+      const closeButton = document.getElementById("closeLightbox");
+
+      const previousButton = document.getElementById("prevPhoto");
+
+      const nextButton = document.getElementById("nextPhoto");
+
+      let currentPhotoIndex = 0;
+
+
+      function showPhoto(index) {
+
+        if (!photos.length) return;
+
+        currentPhotoIndex =
+          (index + photos.length) % photos.length;
+
+        lightboxImage.src = photos[currentPhotoIndex];
+
+        lightboxCounter.textContent =
+          (currentPhotoIndex + 1) + " / " + photos.length;
+
+      }
+
+
+      function openLightbox(index = 0) {
+
+        if (!photos.length) return;
+
+        showPhoto(index);
+
+        lightbox.classList.add("active");
+
+        lightbox.setAttribute("aria-hidden", "false");
+
+        document.body.classList.add("lightbox-open");
+
+      }
+
+
+      function closeLightbox() {
+
+        lightbox.classList.remove("active");
+
+        lightbox.setAttribute("aria-hidden", "true");
+
+        document.body.classList.remove("lightbox-open");
+
+      }
+
+
+      document.querySelectorAll("[data-gallery-index]").forEach((button) => {
+
+        button.addEventListener("click", () => {
+
+          openLightbox(Number(button.dataset.galleryIndex));
+
+        });
+
+      });
+
+
+      document.getElementById("showAllPhotos")?.addEventListener("click", () => {
+
+        openLightbox(0);
+
+      });
+
+
+      closeButton.addEventListener("click", closeLightbox);
+
+
+      previousButton.addEventListener("click", () => {
+
+        showPhoto(currentPhotoIndex - 1);
+
+      });
+
+
+      nextButton.addEventListener("click", () => {
+
+        showPhoto(currentPhotoIndex + 1);
+
+      });
+
+
+      lightbox.addEventListener("click", (event) => {
+
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+
+      });
+
+
+      document.addEventListener("keydown", (event) => {
+
+        if (!lightbox.classList.contains("active")) return;
+
+        if (event.key === "Escape") closeLightbox();
+
+        if (event.key === "ArrowLeft") {
+          showPhoto(currentPhotoIndex - 1);
+        }
+
+        if (event.key === "ArrowRight") {
+          showPhoto(currentPhotoIndex + 1);
+        }
+
+      });
+
+    });
+  </script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const form = document.getElementById("bookingForm");
+
+  if (!form) return;
+
+  const checkButton = document.getElementById("checkAvailabilityButton");
+  const reserveButton = document.getElementById("reserveButton");
+
+  const checkIn = document.getElementById("checkIn");
+  const checkOut = document.getElementById("checkOut");
+  const guests = document.getElementById("guests");
+
+  const result = document.getElementById("availabilityResult");
+  const resultTitle = document.getElementById("availabilityTitle");
+  const resultMessage = document.getElementById("availabilityMessage");
+
+  const priceBreakdown = document.getElementById("priceBreakdown");
+
+  const nightlyPriceLabel = document.getElementById("nightlyPriceLabel");
+  const nightlyPriceTotal = document.getElementById("nightlyPriceTotal");
+  const bookingTotal = document.getElementById("bookingTotal");
+
+  const bookingError = document.getElementById("bookingError");
+
+  let availabilityConfirmed = false;
+
+  function resetAvailability() {
+
+    availabilityConfirmed = false;
+
+    reserveButton.disabled = true;
+
+    result.className = "availability-result";
+    resultTitle.textContent = "";
+    resultMessage.textContent = "";
+
+    priceBreakdown.classList.remove("visible");
+
+    bookingError.classList.remove("visible");
+    bookingError.textContent = "";
+
+  }
+
+  // Reset availability whenever booking details change.
+  [checkIn, checkOut, guests].forEach((element) => {
+
+    element.addEventListener("change", resetAvailability);
+
+  });
+
+  // Check availability
+  checkButton.addEventListener("click", async () => {
+
+    if (!form.reportValidity()) return;
+
+    if (checkOut.value <= checkIn.value) {
+
+      alert("Check-out must be after check-in.");
+
+      return;
+    }
+
+    resetAvailability();
+
+    checkButton.disabled = true;
+
+    checkButton.innerHTML = `
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      Checking availability...
+    `;
+
+    result.className = "availability-result checking";
+
+    resultTitle.textContent = "Checking your dates...";
+
+    resultMessage.textContent =
+      "Please wait while we check existing reservations.";
+
+    try {
+
+      const response = await fetch("/bookings/check-availability", {
+
+        method: "POST",
+
+        credentials: "same-origin",
+
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+
+        body: JSON.stringify({
+          homeId: form.elements.homeId.value,
+          checkIn: checkIn.value,
+          checkOut: checkOut.value,
+          guests: guests.value
+        })
+
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Availability check failed.");
+      }
+
+      if (!data.available) {
+
+        result.className = "availability-result unavailable";
+
+        resultTitle.innerHTML = `
+          <i class="fa-solid fa-circle-xmark"></i>
+          Not available
+        `;
+
+        resultMessage.textContent = data.message;
+
+        return;
+      }
+
+      // Property is available
+      availabilityConfirmed = true;
+
+      result.className = "availability-result available";
+
+      resultTitle.innerHTML = `
+        <i class="fa-solid fa-circle-check"></i>
+        Property available!
+      `;
+
+      resultMessage.textContent = data.message;
+
+      // Show transparent pricing
+      const booking = data.booking;
+
+      const formatPrice = (amount) =>
+        "₹" + Number(amount).toLocaleString("en-IN");
+
+      nightlyPriceLabel.textContent =
+        `${formatPrice(booking.pricePerNight)} × ${booking.nights} nights`;
+
+      nightlyPriceTotal.textContent =
+        formatPrice(booking.totalPrice);
+
+      bookingTotal.textContent =
+        formatPrice(booking.totalPrice);
+
+      priceBreakdown.classList.add("visible");
+
+      reserveButton.disabled = false;
+
+      reserveButton.classList.add("payment-ready");
+
+    } catch (error) {
+
+      console.error("Availability error:", error);
+
+      result.className = "availability-result unavailable";
+
+      resultTitle.textContent = "Unable to check availability";
+
+      resultMessage.textContent = error.message;
+
+    } finally {
+
+      checkButton.disabled = false;
+
+      checkButton.innerHTML = `
+        <i class="fa-solid fa-calendar-check"></i>
+        Check availability
+      `;
+
+    }
+
+  });
+
+  // Prevent payment without checking availability.
+  // Your existing Razorpay submit handler can handle the form afterward.
+  form.addEventListener("submit", (event) => {
+
+    if (!availabilityConfirmed) {
+
+      event.preventDefault();
+
+      alert("Please check property availability first.");
+
+    }
+
+  });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,448 @@
+<%- include('../partials/head', { pageTitle: 'My Bookings | Airbnb' }) %>
+
+<link rel="stylesheet" href="/css/bookings.css">
+
+<body class="bookings-page">
+
+<%- include('../partials/header', {
+    isLoggedIn: isLoggedIn,
+    user: user
+}) %>
+
+<%
+    const bookingList = typeof bookings !== 'undefined' && Array.isArray(bookings)
+        ? bookings
+        : [];
+
+    function formatDate(date) {
+        if (!date) return 'Not specified';
+
+        const parsedDate = new Date(date);
+
+        if (isNaN(parsedDate.getTime())) return 'Not specified';
+
+        return parsedDate.toLocaleDateString('en-IN', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+        });
+    }
+
+    function formatPrice(price) {
+        const amount = Number(price);
+
+        return Number.isFinite(amount)
+            ? amount.toLocaleString('en-IN')
+            : '0';
+    }
+
+    function getStatusClass(status) {
+        switch (status) {
+            case 'Confirmed':
+                return 'status-confirmed';
+
+            case 'Declined':
+                return 'status-declined';
+
+            case 'Pending Payment':
+                return 'status-payment';
+
+            case 'Applied':
+            case 'Pending':
+                return 'status-pending';
+
+            default:
+                return 'status-default';
+        }
+    }
+
+    function getStatusIcon(status) {
+        switch (status) {
+            case 'Confirmed':
+                return 'fa-circle-check';
+
+            case 'Declined':
+                return 'fa-circle-xmark';
+
+            case 'Pending Payment':
+                return 'fa-credit-card';
+
+            default:
+                return 'fa-clock';
+        }
+    }
+%>
+
+<main class="booking-page">
+
+    <div class="booking-container">
+
+        <!-- PAGE HEADING -->
+        <div class="booking-header">
+
+            <div>
+                <span class="booking-eyebrow">YOUR ACCOUNT</span>
+
+                <h1 class="booking-title">My Bookings</h1>
+
+                <p class="booking-subtitle">
+                    View and manage all your property reservations.
+                </p>
+            </div>
+
+            <a href="/homes" class="explore-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Explore Homes
+            </a>
+
+        </div>
+
+
+        <!-- BOOKING COUNT -->
+        <% if (bookingList.length > 0) { %>
+
+            <div class="booking-count">
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <span>
+                    <%= bookingList.length %>
+                    <%= bookingList.length === 1 ? 'Booking' : 'Bookings' %>
+                </span>
+            </div>
+
+        <% } %>
+
+
+        <!-- EMPTY STATE -->
+        <% if (bookingList.length === 0) { %>
+
+            <div class="empty-bookings">
+
+                <div class="empty-icon">
+                    <i class="fa-regular fa-calendar-xmark"></i>
+                </div>
+
+                <h2>No bookings yet</h2>
+
+                <p>
+                    You haven't made any reservations yet.
+                    Start exploring beautiful places for your next stay!
+                </p>
+
+                <a href="/homes" class="empty-explore-btn">
+                    <i class="fa-solid fa-compass"></i>
+                    Explore Homes
+                </a>
+
+            </div>
+
+        <% } else { %>
+
+
+            <!-- BOOKING GRID -->
+            <div class="booking-grid">
+
+                <% bookingList.forEach(booking => { %>
+
+                    <%
+                        const status = booking.status || 'Pending';
+
+                        const statusClass = getStatusClass(status);
+                        const statusIcon = getStatusIcon(status);
+
+                        const isDeclined = status === 'Declined';
+                        const isConfirmed = status === 'Confirmed';
+
+                        const cancellationReason =
+                            typeof booking.cancellationReason === 'string'
+                                ? booking.cancellationReason.trim()
+                                : '';
+
+                        const propertyName =
+                            booking.home && booking.home.houseName
+                                ? booking.home.houseName
+                                : 'Property no longer available';
+                    %>
+
+
+                    <article class="booking-card">
+
+                        <!-- PROPERTY IMAGE -->
+                        <div class="booking-image">
+
+                            <% if (booking.home && booking.home.photo) { %>
+
+                                <img
+                                    src="<%= booking.home.photo %>"
+                                    alt="<%= propertyName %>"
+                                    loading="lazy"
+                                >
+
+                            <% } else { %>
+
+                                <div class="booking-image-placeholder">
+                                    <i class="fa-solid fa-house"></i>
+                                </div>
+
+                            <% } %>
+
+                            <span class="booking-badge">
+                                <i class="fa-solid fa-house"></i>
+                                Reservation
+                            </span>
+
+                        </div>
+
+
+                        <!-- BOOKING INFORMATION -->
+                        <div class="booking-content">
+
+
+                            <!-- PROPERTY NAME -->
+                            <div class="booking-property-header">
+
+                                <div>
+                                    <h2 class="booking-home">
+                                        <%= propertyName %>
+                                    </h2>
+
+                                    <% if (booking.home && booking.home.location) { %>
+
+                                        <p class="booking-location">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                            <%= booking.home.location %>
+                                        </p>
+
+                                    <% } %>
+                                </div>
+
+                                <span class="booking-status <%= statusClass %>">
+                                    <i class="fa-solid <%= statusIcon %>"></i>
+                                    <%= status %>
+                                </span>
+
+                            </div>
+
+
+                            <div class="booking-divider"></div>
+
+
+                            <!-- CHECK-IN -->
+                            <div class="booking-row">
+
+                                <div class="booking-label">
+                                    <i class="fa-regular fa-calendar"></i>
+                                    Check-in
+                                </div>
+
+                                <span class="booking-value">
+                                    <%= formatDate(booking.checkInDate) %>
+                                </span>
+
+                            </div>
+
+
+                            <!-- CHECK-OUT -->
+                            <div class="booking-row">
+
+                                <div class="booking-label">
+                                    <i class="fa-regular fa-calendar-check"></i>
+                                    Check-out
+                                </div>
+
+                                <span class="booking-value">
+                                    <%= formatDate(booking.checkOutDate) %>
+                                </span>
+
+                            </div>
+
+
+                            <!-- GUESTS -->
+                            <div class="booking-row">
+
+                                <div class="booking-label">
+                                    <i class="fa-solid fa-users"></i>
+                                    Guests
+                                </div>
+
+                                <span class="booking-value">
+                                    <%= booking.guests || 1 %>
+                                    <%= Number(booking.guests || 1) === 1 ? 'Guest' : 'Guests' %>
+                                </span>
+
+                            </div>
+
+
+                            <!-- TOTAL PRICE -->
+                            <div class="booking-row">
+
+                                <div class="booking-label">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                                    Total Price
+                                </div>
+
+                                <span class="booking-price">
+                                    ₹<%= formatPrice(booking.totalPrice) %>
+                                </span>
+
+                            </div>
+
+
+                            <div class="booking-divider"></div>
+
+
+                            <!-- DECLINED NOTIFICATION -->
+                            <% if (isDeclined) { %>
+
+                                <div class="booking-declined-notice">
+
+                                    <div class="booking-notice-icon">
+                                        <i class="fa-solid fa-circle-exclamation"></i>
+                                    </div>
+
+                                    <div class="booking-notice-content">
+
+                                        <h3>
+                                            Your reservation was declined
+                                        </h3>
+
+                                        <p>
+                                            Unfortunately, the host cannot accept
+                                            your reservation for this property.
+                                        </p>
+
+                                        <% if (cancellationReason) { %>
+
+                                            <div class="cancellation-reason">
+
+                                                <strong>
+                                                    <i class="fa-solid fa-comment-dots"></i>
+                                                    Reason provided by the host
+                                                </strong>
+
+                                                <p>
+                                                    <%= cancellationReason %>
+                                                </p>
+
+                                            </div>
+
+                                        <% } else { %>
+
+                                            <p class="no-reason-message">
+                                                The host did not provide a reason.
+                                            </p>
+
+                                        <% } %>
+
+                                    </div>
+
+                                </div>
+
+
+                            <!-- CONFIRMED NOTIFICATION -->
+                            <% } else if (isConfirmed) { %>
+
+                                <div class="booking-confirmed-notice">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                    <div>
+                                        <strong>Reservation confirmed</strong>
+
+                                        <p>
+                                            Great news! The host has confirmed
+                                            your reservation.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+
+                            <!-- PENDING PAYMENT NOTIFICATION -->
+                            <% } else if (status === 'Pending Payment') { %>
+
+                                <div class="booking-pending-notice">
+
+                                    <i class="fa-solid fa-credit-card"></i>
+
+                                    <div>
+                                        <strong>Payment pending</strong>
+
+                                        <p>
+                                            Your payment has not been completed yet.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+
+                            <!-- OTHER PENDING STATUS -->
+                            <% } else { %>
+
+                                <div class="booking-pending-notice">
+
+                                    <i class="fa-solid fa-clock"></i>
+
+                                    <div>
+                                        <strong>Awaiting host response</strong>
+
+                                        <p>
+                                            Your reservation is waiting for
+                                            the host's confirmation.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            <% } %>
+
+
+                            <!-- BOOKING REFERENCE -->
+                            <div class="booking-reference">
+
+                                <span>BOOKING REFERENCE</span>
+
+                                <strong>
+                                    #<%= String(booking._id).slice(-8).toUpperCase() %>
+                                </strong>
+
+                            </div>
+
+
+                            <!-- DELETE BOOKING -->
+                            <div class="booking-actions">
+
+                                <form
+                                    action="/bookings/delete/<%= booking._id %>"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to remove this booking from your account?');"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="delete-btn"
+                                    >
+                                        <i class="fa-regular fa-trash-can"></i>
+                                        Remove Booking
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                <% }); %>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</main>
+
+</body>
+</html>

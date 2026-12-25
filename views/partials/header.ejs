@@ -1,0 +1,102 @@
+<header class="main-header">
+  <nav class="navbar">
+    <div class="nav-container">
+
+      <!-- LOGO -->
+      <a href="/" class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-house"></i>
+        </div>
+        <span>airbnb</span>
+      </a>
+
+      <!-- NAVIGATION -->
+      <div class="nav-right" id="navMenu">
+
+        <% if (isLoggedIn && user) { %>
+
+          <a href="/homes" class="nav-link">
+            <i class="fa-solid fa-compass"></i>
+            <span>Explore Stays</span>
+          </a>
+
+          <a href="/favourites" class="nav-link">
+            <i class="fa-regular fa-heart"></i>
+            <span>Saved Homes</span>
+          </a>
+
+          <a href="/bookings" class="nav-link">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>My Bookings</span>
+          </a>
+
+          <% if (user.userType === 'host') { %>
+            <a href="/host-home-list" class="post-home-btn">
+              <i class="fa-solid fa-chart-line"></i>
+              Host Dashboard
+            </a>
+          <% } else { %>
+            <a href="/become-host" class="post-home-btn">
+              <i class="fa-solid fa-house"></i>
+              Become a Host
+            </a>
+          <% } %>
+
+          <div class="nav-divider"></div>
+
+          <form action="/logout" method="POST" class="logout-form">
+            <button type="submit" class="logout-btn">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </button>
+          </form>
+
+        <% } else { %>
+
+          <a href="/homes" class="nav-link">Explore Stays</a>
+
+          <a href="/login" class="nav-login-btn">Log in</a>
+
+          <a href="/signup" class="nav-signup-btn">
+            Sign up <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        <% } %>
+
+      </div>
+
+      <!-- MOBILE BUTTON -->
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+    </div>
+  </nav>
+</header>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const button = document.getElementById("menuToggle");
+    const menu = document.getElementById("navMenu");
+
+    if (!button || !menu) return;
+
+    button.addEventListener("click", () => {
+      const open = menu.classList.toggle("active");
+
+      button.classList.toggle("active", open);
+      button.setAttribute("aria-expanded", String(open));
+
+      button.innerHTML = open
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+  });
+</script>

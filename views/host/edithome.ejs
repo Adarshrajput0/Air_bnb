@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title><%= editing ? "Edit Property" : "List Your Property" %> | Airbnb</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fafafa;
+      color: #222;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      background: white;
+      outline: none;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .form-input:focus {
+      border-color: #ff385c;
+      box-shadow: 0 0 0 3px rgba(255,56,92,.1);
+    }
+
+    .upload-box {
+      border: 2px dashed #ddd;
+      border-radius: 18px;
+      background: #fffafa;
+      padding: 35px 20px;
+      text-align: center;
+      transition: .2s;
+    }
+
+    .upload-box:hover,
+    .upload-box.dragging {
+      border-color: #ff385c;
+      background: #fff1f3;
+    }
+
+    .upload-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: #ff385c;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .upload-button:hover {
+      background: #e31c5f;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 13px;
+      aspect-ratio: 4 / 3;
+      background: #eee;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-label {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: rgba(0,0,0,.7);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(110deg,#ff385c,#e61e4d);
+      color: white;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,56,92,.2);
+    }
+
+    .submit-button:disabled {
+      opacity: .7;
+      cursor: wait;
+      transform: none;
+    }
+
+    .divider {
+      border-top: 1px solid #eee;
+      margin: 30px 0;
+    }
+
+    @media(max-width:640px) {
+      .photo-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+    <nav class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex justify-between items-center">
+
+      <a href="/host-home-list" class="flex items-center gap-2 text-[#FF385C] text-2xl font-extrabold">
+        <i class="fa-brands fa-airbnb text-3xl"></i>
+        airbnb
+      </a>
+
+      <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-gray-600">
+        <a href="/host-home-list" class="hover:text-[#FF385C]">Dashboard</a>
+        <a href="/host/reservations" class="hover:text-[#FF385C]">Reservations</a>
+        <a href="/host/earnings" class="hover:text-[#FF385C]">Earnings</a>
+      </div>
+
+      <a href="/host-home-list" class="border border-gray-200 rounded-full px-4 py-2 text-sm font-semibold hover:border-rose-400">
+        <i class="fa-solid fa-arrow-left text-rose-500 mr-1"></i>
+        Dashboard
+      </a>
+
+    </nav>
+  </header>
+
+
+  <!-- MAIN -->
+  <main class="px-4 py-12 md:py-16">
+
+    <div class="max-w-4xl mx-auto">
+
+      <div class="text-center mb-10">
+
+        <span class="inline-flex items-center gap-2 bg-rose-50 text-[#FF385C] px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider">
+          <i class="fa-solid fa-house"></i>
+          Airbnb Hosting
+        </span>
+
+        <h1 class="text-3xl md:text-4xl font-extrabold mt-5 mb-3">
+          <%= editing ? "Edit your property" : "List your property" %>
+        </h1>
+
+        <p class="text-gray-500 max-w-xl mx-auto text-sm md:text-base">
+          <%= editing
+            ? "Update your property details and showcase your space."
+            : "Share your beautiful space with travellers around the world."
+          %>
+        </p>
+
+      </div>
+
+
+      <!-- FORM CARD -->
+      <div class="bg-white rounded-3xl shadow-lg border border-gray-100 p-6 md:p-10">
+
+        <div class="flex items-center gap-4 mb-8">
+
+          <div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center">
+            <i class="fa-solid fa-pen-to-square text-[#FF385C] text-xl"></i>
+          </div>
+
+          <div>
+            <h2 class="font-extrabold text-lg">Property Information</h2>
+            <p class="text-sm text-gray-500">Provide accurate information about your accommodation.</p>
+          </div>
+
+        </div>
+
+
+        <form
+          action="<%= editing ? '/edithome' : '/add-home' %>"
+          method="POST"
+          enctype="multipart/form-data"
+          id="propertyForm"
+          class="space-y-6"
+        >
+
+          <input type="hidden" name="id" value="<%= editing ? home._id : '' %>">
+
+
+          <!-- NAME -->
+          <div>
+            <label class="form-label" for="houseName">Property Name</label>
+
+            <input
+              type="text"
+              id="houseName"
+              name="houseName"
+              value="<%= editing ? home.houseName : '' %>"
+              placeholder="Luxury Villa with Swimming Pool"
+              maxlength="100"
+              required
+              class="form-input"
+            >
+          </div>
+
+
+          <!-- PRICE / RATING / GUESTS / TYPE -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div>
+              <label class="form-label" for="price">Price per Night (₹)</label>
+              <input
+                type="number"
+                id="price"
+                name="price"
+                min="1"
+                value="<%= editing ? home.price : '' %>"
+                placeholder="2500"
+                required
+                class="form-input"
+              >
+            </div>
+
+            <div>
+              <label class="form-label" for="rating">Property Rating</label>
+              <input
+                type="number"
+                id="rating"
+                name="rating"
+                min="0"
+                max="5"
+                step="0.1"
+                value="<%= editing ? home.rating : '0' %>"
+                required
+                class="form-input"
+              >
+            </div>
+
+            <div>
+              <label class="form-label" for="maxguest">Maximum Guests</label>
+              <input
+                type="number"
+                id="maxguest"
+                name="maxguest"
+                min="1"
+                value="<%= editing ? home.maxguest : '' %>"
+                placeholder="4"
+                required
+                class="form-input"
+              >
+            </div>
+
+            <div>
+              <label class="form-label" for="propertytype">Property Type</label>
+
+              <select id="propertytype" name="propertytype" required class="form-input">
+
+                <option value="">Select property type</option>
+
+                <% const propertyTypes = ["Apartment","House","Villa","Guest House","Private Room","Studio","Other"]; %>
+
+                <% propertyTypes.forEach(type => { %>
+                  <option
+                    value="<%= type %>"
+                    <%= editing && home.propertytype === type ? "selected" : "" %>
+                  >
+                    <%= type %>
+                  </option>
+                <% }); %>
+
+              </select>
+            </div>
+
+          </div>
+
+
+          <!-- LOCATION -->
+          <div>
+            <label class="form-label" for="location">Property Location</label>
+
+            <div class="relative">
+              <i class="fa-solid fa-location-dot absolute left-4 top-4 text-rose-500"></i>
+
+              <input
+                type="text"
+                id="location"
+                name="location"
+                value="<%= editing ? home.location : '' %>"
+                placeholder="Vadodara, Gujarat, India"
+                required
+                class="form-input pl-11"
+              >
+            </div>
+          </div>
+
+
+          <!-- DESCRIPTION -->
+          <div>
+            <label class="form-label" for="description">Property Description</label>
+
+            <textarea
+              id="description"
+              name="description"
+              rows="5"
+              maxlength="3000"
+              required
+              placeholder="Describe your property, facilities and nearby attractions..."
+              class="form-input resize-none"
+            ><%= editing ? (home.description || '') : '' %></textarea>
+          </div>
+
+
+          <div class="divider"></div>
+
+
+          <!-- PHOTOS -->
+          <section>
+
+            <h3 class="text-lg font-extrabold mb-2">
+              <i class="fa-regular fa-images text-[#FF385C] mr-2"></i>
+              Property Photos
+            </h3>
+
+            <p class="text-sm text-gray-500 mb-5">
+              Upload attractive pictures to help guests explore your property.
+            </p>
+
+
+            <!-- EXISTING PHOTOS -->
+            <% if (editing) { %>
+
+              <% const existingPhotos = (home.photos && home.photos.length)
+                ? home.photos
+                : (home.photo ? [home.photo] : []); %>
+
+              <% if (existingPhotos.length > 0) { %>
+
+                <h4 class="text-sm font-bold mb-3">Currently uploaded photos</h4>
+
+                <div class="photo-grid mb-4">
+
+                  <% existingPhotos.forEach((photo,index) => { %>
+
+                    <div class="photo-card">
+
+                      <img src="<%= photo %>" alt="Property photo">
+
+                      <% if (index === 0) { %>
+                        <span class="photo-label">COVER PHOTO</span>
+                      <% } %>
+
+                    </div>
+
+                  <% }); %>
+
+                </div>
+
+                <p class="text-xs text-gray-500 mb-5">
+                  Existing photos will remain saved when you upload new pictures.
+                </p>
+
+              <% } %>
+
+            <% } %>
+
+
+            <!-- UPLOAD -->
+            <div class="upload-box" id="uploadBox">
+
+              <div class="w-16 h-16 rounded-2xl bg-rose-100 mx-auto mb-4 flex items-center justify-center">
+                <i class="fa-solid fa-cloud-arrow-up text-3xl text-[#FF385C]"></i>
+              </div>
+
+              <h4 class="font-extrabold text-gray-800 mb-2">
+                Upload property photos
+              </h4>
+
+              <p class="text-sm text-gray-500 mb-5">
+                Choose multiple images from your device.
+              </p>
+
+              <label for="photos" class="upload-button">
+                <i class="fa-solid fa-plus"></i>
+                Choose Photos
+              </label>
+
+              <input
+                type="file"
+                id="photos"
+                name="photos"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                class="hidden"
+                <%= editing ? "" : "required" %>
+              >
+
+              <p class="text-xs text-gray-400 mt-4">
+                JPG, PNG, WEBP · Maximum 10 new photos
+              </p>
+
+            </div>
+
+
+            <div id="photoCount" class="hidden mt-5 text-sm font-semibold text-gray-600"></div>
+
+            <div id="photoPreview" class="photo-grid mt-4"></div>
+
+          </section>
+
+
+          <div class="divider"></div>
+
+
+          <!-- SUBMIT -->
+          <button type="submit" id="submitButton" class="submit-button">
+
+            <i class="fa-solid <%= editing ? 'fa-rotate' : 'fa-plus' %> mr-2"></i>
+
+            <%= editing ? "Update Property" : "Publish Your Property" %>
+
+          </button>
+
+          <p class="text-center text-xs text-gray-400 mt-3">
+            <i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i>
+            Make sure all property information is accurate.
+          </p>
+
+        </form>
+
+      </div>
+
+
+      <div class="text-center mt-8 text-sm text-gray-500">
+        Want to manage your properties?
+        <a href="/host-home-list" class="font-bold text-[#FF385C] hover:underline">
+          Visit Host Dashboard
+        </a>
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- IMAGE PREVIEW -->
+ <script>
+  const photoInput = document.getElementById("photos");
+  const photoPreview = document.getElementById("photoPreview");
+  const photoCount = document.getElementById("photoCount");
+  const uploadBox = document.getElementById("uploadBox");
+  const propertyForm = document.getElementById("propertyForm");
+  const submitButton = document.getElementById("submitButton");
+
+  let selectedFiles = [];
+  let previewUrls = [];
+
+  const MAX_PHOTOS = 10;
+
+  const validTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  // Clear previously created image preview URLs.
+  function clearPreviewUrls() {
+    previewUrls.forEach(url => URL.revokeObjectURL(url));
+    previewUrls = [];
+  }
+
+  // Add newly selected photos.
+  function addPhotos(newFiles) {
+    const files = Array.from(newFiles);
+
+    if (files.length === 0) return;
+
+    // Validate image formats.
+    const invalidFile = files.find(file =>
+      !validTypes.includes(file.type)
+    );
+
+    if (invalidFile) {
+      alert("Only JPG, PNG and WEBP images are allowed.");
+      return;
+    }
+
+    // Check the maximum photo limit.
+    if (selectedFiles.length + files.length > MAX_PHOTOS) {
+      alert("You can upload a maximum of 10 photos.");
+      return;
+    }
+
+    // Preserve previously selected photos.
+    selectedFiles = [...selectedFiles, ...files];
+
+    updatePhotoInput();
+    displayPhotos();
+  }
+
+  // Update the file input with all selected photos.
+  function updatePhotoInput() {
+    const dataTransfer = new DataTransfer();
+
+    selectedFiles.forEach(file => {
+      dataTransfer.items.add(file);
+    });
+
+    photoInput.files = dataTransfer.files;
+  }
+
+  // Display selected photos.
+  function displayPhotos() {
+    clearPreviewUrls();
+
+    photoPreview.innerHTML = "";
+
+    photoCount.textContent =
+      `${selectedFiles.length} of ${MAX_PHOTOS} photos selected`;
+
+    photoCount.classList.remove("hidden");
+
+    selectedFiles.forEach((file, index) => {
+      const imageUrl = URL.createObjectURL(file);
+
+      previewUrls.push(imageUrl);
+
+      const card = document.createElement("div");
+      card.className = "photo-card";
+
+      // Create image.
+      const image = document.createElement("img");
+      image.src = imageUrl;
+      image.alt = `Property photo ${index + 1}`;
+
+      // Create photo label.
+      const label = document.createElement("span");
+      label.className = "photo-label";
+
+      label.textContent = index === 0
+        ? "COVER PHOTO"
+        : `PHOTO ${index + 1}`;
+
+      // Create remove button.
+      const removeButton = document.createElement("button");
+
+      removeButton.type = "button";
+      removeButton.innerHTML = "&times;";
+      removeButton.title = "Remove photo";
+
+      removeButton.style.cssText = `
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        background: white;
+        color: #e11d48;
+        font-size: 21px;
+        line-height: 1;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+      `;
+
+      // Remove individual photo.
+      removeButton.addEventListener("click", () => {
+        selectedFiles.splice(index, 1);
+
+        updatePhotoInput();
+
+        if (selectedFiles.length === 0) {
+          clearPreviewUrls();
+          photoPreview.innerHTML = "";
+          photoCount.classList.add("hidden");
+          return;
+        }
+
+        displayPhotos();
+      });
+
+      card.appendChild(image);
+      card.appendChild(label);
+      card.appendChild(removeButton);
+
+      photoPreview.appendChild(card);
+    });
+  }
+
+  // Handle photo selection.
+ // Handle photo selection.
+photoInput.addEventListener("change", function () {
+  const newlySelectedFiles = Array.from(this.files);
+
+  addPhotos(newlySelectedFiles);
+});
+
+  // Drag and drop styling.
+  uploadBox.addEventListener("dragover", event => {
+    event.preventDefault();
+    uploadBox.classList.add("dragging");
+  });
+
+  uploadBox.addEventListener("dragleave", () => {
+    uploadBox.classList.remove("dragging");
+  });
+
+  // Handle dropped photos.
+  uploadBox.addEventListener("drop", event => {
+    event.preventDefault();
+
+    uploadBox.classList.remove("dragging");
+
+    addPhotos(event.dataTransfer.files);
+  });
+
+  // Check form before submission.
+  propertyForm.addEventListener("submit", event => {
+    if (!propertyForm.checkValidity()) {
+      event.preventDefault();
+      propertyForm.reportValidity();
+      return;
+    }
+
+    const isEditing = <%= editing ? "true" : "false" %>;
+
+    if (!isEditing && selectedFiles.length === 0) {
+      event.preventDefault();
+      alert("Please select at least one property photo.");
+      return;
+    }
+
+    submitButton.disabled = true;
+
+    submitButton.innerHTML =
+      '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Uploading photos...';
+  });
+
+  // Clean up preview URLs.
+  window.addEventListener("beforeunload", clearPreviewUrls);
+</script>
+
+</body>
+</html>

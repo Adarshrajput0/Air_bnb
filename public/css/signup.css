@@ -1,0 +1,820 @@
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #ff385c;
+  --primary-dark: #e31c5f;
+  --text-dark: #222222;
+  --text-light: #717171;
+  --border: #e8e8e8;
+  --background: #ffffff;
+  --soft-pink: #fff1f3;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: #f7f7f7;
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+/* ==============================
+   MAIN WRAPPER
+============================== */
+
+.signup-wrapper {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+/* ==============================
+   LEFT BRAND SECTION
+============================== */
+
+.brand-section {
+  background: linear-gradient(145deg, #ff385c 0%, #e31c5f 55%, #bd1e59 100%);
+
+  color: white;
+
+  padding: 45px 55px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative circles */
+
+.brand-section::before {
+  content: "";
+
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  right: -180px;
+  top: 120px;
+}
+
+.brand-section::after {
+  content: "";
+
+  position: absolute;
+
+  width: 320px;
+  height: 320px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  right: -100px;
+  bottom: -100px;
+}
+
+/* Logo */
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 27px;
+  font-weight: 800;
+
+  letter-spacing: -1px;
+
+  position: relative;
+  z-index: 2;
+}
+
+.brand-logo i {
+  font-size: 30px;
+}
+
+/* Main content */
+
+.brand-content {
+  max-width: 520px;
+
+  position: relative;
+  z-index: 2;
+
+  margin: 65px 0;
+}
+
+.welcome-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  padding: 10px 16px;
+
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+
+  margin-bottom: 27px;
+}
+
+.brand-content h1 {
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(38px, 4vw, 58px);
+
+  line-height: 1.2;
+
+  font-weight: 700;
+
+  margin-bottom: 22px;
+}
+
+.brand-content h1 span {
+  display: block;
+  color: #ffe0e6;
+}
+
+.brand-content > p {
+  font-size: 15px;
+
+  line-height: 1.9;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  max-width: 440px;
+}
+
+/* Features */
+
+.brand-features {
+  margin-top: 45px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  border-radius: 14px;
+
+  font-size: 19px;
+}
+
+.feature h4 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.feature p {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Brand footer */
+
+.brand-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 12px;
+
+  color: rgba(255, 255, 255, 0.8);
+
+  position: relative;
+  z-index: 2;
+}
+
+.brand-footer i {
+  color: #ffd3dc;
+}
+
+/* ==============================
+   RIGHT FORM SECTION
+============================== */
+
+.form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 45px 35px;
+
+  background: white;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 540px;
+}
+
+/* Mobile logo */
+
+.mobile-logo {
+  display: none;
+
+  align-items: center;
+  gap: 10px;
+
+  color: var(--primary);
+
+  font-size: 24px;
+  font-weight: 800;
+
+  margin-bottom: 30px;
+}
+
+/* Heading */
+
+.form-heading {
+  margin-bottom: 28px;
+}
+
+.form-label {
+  color: var(--primary);
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1.6px;
+}
+
+.form-heading h2 {
+  font-size: 32px;
+
+  font-weight: 800;
+
+  letter-spacing: -1px;
+
+  margin-top: 9px;
+  margin-bottom: 9px;
+}
+
+.form-heading p {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+/* ==============================
+   ERROR ALERT
+============================== */
+
+.error-alert {
+  background: #fff2f2;
+
+  border: 1px solid #ffd0d0;
+
+  border-left: 4px solid #e53935;
+
+  border-radius: 10px;
+
+  padding: 15px 17px;
+
+  margin-bottom: 23px;
+
+  animation: slideDown 0.3s ease;
+}
+
+.error-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #c62828;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  margin-bottom: 8px;
+}
+
+.error-alert ul {
+  padding-left: 27px;
+
+  color: #b3261e;
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==============================
+   FORM INPUTS
+============================== */
+
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  display: block;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  margin-bottom: 9px;
+}
+
+.input-wrapper {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+
+  height: 49px;
+
+  padding: 0 45px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+
+  outline: none;
+
+  background: #fafafa;
+
+  color: var(--text-dark);
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  transition: all 0.25s ease;
+}
+
+.input-wrapper input::placeholder {
+  color: #aaaaaa;
+}
+
+.input-wrapper input:focus {
+  background: white;
+
+  border-color: var(--primary);
+
+  box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.09);
+}
+
+.input-icon {
+  position: absolute;
+
+  left: 16px;
+
+  color: #999999;
+
+  font-size: 14px;
+
+  pointer-events: none;
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: var(--primary);
+}
+
+.input-hint {
+  display: block;
+
+  color: #999999;
+
+  font-size: 11px;
+
+  margin-top: 7px;
+}
+
+/* Password toggle */
+
+.password-toggle {
+  position: absolute;
+
+  right: 14px;
+
+  background: none;
+  border: none;
+
+  cursor: pointer;
+
+  color: #999999;
+
+  font-size: 14px;
+
+  padding: 5px;
+}
+
+.password-toggle:hover {
+  color: var(--primary);
+}
+
+/* ==============================
+   ROLE SELECTION
+============================== */
+
+.role-section {
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+.role-heading {
+  display: block;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  margin-bottom: 12px;
+}
+
+.role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.role-card {
+  cursor: pointer;
+  position: relative;
+}
+
+.role-card input {
+  position: absolute;
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+.role-card-content {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 13px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 12px;
+
+  background: #fafafa;
+
+  transition: all 0.25s ease;
+
+  min-height: 76px;
+}
+
+.role-card:hover .role-card-content {
+  border-color: #ff9bad;
+
+  background: #fffafa;
+}
+
+.role-card input:checked + .role-card-content {
+  border: 1.5px solid var(--primary);
+
+  background: var(--soft-pink);
+
+  box-shadow: 0 0 0 2px rgba(255, 56, 92, 0.05);
+}
+
+.role-icon {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #ffe1e7;
+
+  color: var(--primary);
+
+  font-size: 16px;
+}
+
+.host-icon {
+  background: #e9e7ff;
+  color: #7466d8;
+}
+
+.role-card-content h4 {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.role-card-content p {
+  font-size: 10px;
+  color: var(--text-light);
+}
+
+.check-icon {
+  margin-left: auto;
+
+  color: var(--primary);
+
+  font-size: 16px;
+
+  opacity: 0;
+
+  transition: opacity 0.2s ease;
+}
+
+.role-card input:checked + .role-card-content .check-icon {
+  opacity: 1;
+}
+
+/* ==============================
+   TERMS AND CONDITIONS
+============================== */
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin-bottom: 23px;
+}
+
+.terms input {
+  width: 15px;
+  height: 15px;
+
+  margin-top: 2px;
+
+  accent-color: var(--primary);
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+}
+
+.terms label {
+  color: var(--text-light);
+
+  font-size: 11px;
+
+  line-height: 1.7;
+
+  cursor: pointer;
+}
+
+.terms a {
+  color: var(--primary);
+
+  text-decoration: none;
+
+  font-weight: 700;
+}
+
+.terms a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================
+   REGISTER BUTTON
+============================== */
+
+.register-btn {
+  width: 100%;
+
+  height: 52px;
+
+  border: none;
+
+  border-radius: 11px;
+
+  background: linear-gradient(135deg, #ff385c, #e31c5f);
+
+  color: white;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  box-shadow: 0 7px 18px rgba(255, 56, 92, 0.2);
+
+  transition: all 0.25s ease;
+}
+
+.register-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 23px rgba(255, 56, 92, 0.3);
+}
+
+.register-btn:active {
+  transform: scale(0.98);
+}
+
+.register-btn i {
+  transition: transform 0.25s ease;
+}
+
+.register-btn:hover i {
+  transform: translateX(5px);
+}
+
+/* ==============================
+   LOGIN SECTION
+============================== */
+
+.login-section {
+  text-align: center;
+
+  margin-top: 25px;
+}
+
+.login-section p {
+  color: var(--text-light);
+
+  font-size: 13px;
+}
+
+.login-section a {
+  color: var(--primary);
+
+  text-decoration: none;
+
+  font-weight: 800;
+
+  margin-left: 4px;
+}
+
+.login-section a:hover {
+  text-decoration: underline;
+}
+
+/* Secure note */
+
+.secure-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  color: #999999;
+
+  font-size: 11px;
+
+  margin-top: 25px;
+}
+
+.secure-note i {
+  color: #20a477;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1000px) {
+  .signup-wrapper {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .brand-section {
+    padding: 35px 30px;
+  }
+
+  .form-section {
+    padding: 35px 25px;
+  }
+
+  .brand-content h1 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 750px) {
+  .signup-wrapper {
+    display: block;
+  }
+
+  .brand-section {
+    display: none;
+  }
+
+  .form-section {
+    min-height: 100vh;
+
+    padding: 35px 22px;
+  }
+
+  .mobile-logo {
+    display: flex;
+  }
+
+  .form-container {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-section {
+    padding: 25px 17px;
+  }
+
+  .form-heading h2 {
+    font-size: 27px;
+  }
+
+  .name-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .role-options {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-page {
+    padding: 45px 20px;
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .role-card-content {
+    min-height: 68px;
+  }
+}

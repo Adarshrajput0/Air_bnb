@@ -1,0 +1,397 @@
+<%- include('../partials/head', { pageTitle: 'Become a Host | Airbnb' }) %>
+
+<link rel="stylesheet" href="/css/become-host.css">
+
+<body class="become-host-page">
+
+  <%- include('../partials/header', {
+    isLoggedIn: isLoggedIn,
+    user: user
+  }) %>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="host-hero">
+      <div class="host-container">
+
+        <div class="host-hero-grid">
+
+          <!-- LEFT CONTENT -->
+          <div class="host-content">
+
+            <div class="host-eyebrow">
+              <i class="fa-solid fa-house-chimney-user"></i>
+              <span>AIRBNB HOSTING</span>
+            </div>
+
+            <h1>
+              Your space.<br>
+              Your opportunity.<br>
+              <span>Your hosting journey.</span>
+            </h1>
+
+            <p class="host-description">
+              Turn your property into a place people love to stay.
+              Welcome guests, manage reservations and grow your hosting
+              journey — all from your existing Airbnb account.
+            </p>
+
+            <div class="host-benefits">
+
+              <div class="host-benefit">
+                <span class="benefit-icon">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span>Create and manage your own property listings</span>
+              </div>
+
+              <div class="host-benefit">
+                <span class="benefit-icon">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span>Manage guest reservations in one place</span>
+              </div>
+
+              <div class="host-benefit">
+                <span class="benefit-icon">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span>Track your confirmed booking values</span>
+              </div>
+
+              <div class="host-benefit">
+                <span class="benefit-icon">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span>Continue using your existing Airbnb account</span>
+              </div>
+
+            </div>
+
+            <!-- ACCOUNT CARD -->
+            <div class="host-account-card">
+
+              <div class="host-avatar">
+                <%= (user && (user.firstName || user.name)
+                    ? (user.firstName || user.name).charAt(0)
+                    : 'U').toUpperCase() %>
+              </div>
+
+              <div class="host-account-details">
+                <span class="account-label">YOUR AIRBNB ACCOUNT</span>
+
+                <strong>
+                  <%= user ? (user.firstName || user.name || 'User') : 'Guest' %>
+                </strong>
+
+                <span>
+                  <%= user && user.email ? user.email : '' %>
+                </span>
+              </div>
+
+              <div class="account-verified">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Active</span>
+              </div>
+
+            </div>
+
+            <!-- HOST ACTIVATION -->
+            <% if (user && user.userType === 'host') { %>
+
+              <div class="host-success-box">
+                <div class="success-icon">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+
+                <div>
+                  <strong>You're already a host!</strong>
+                  <p>Your hosting account is ready to use.</p>
+                </div>
+              </div>
+
+              <a href="/host-home-list" class="host-submit-button">
+                Go to Host Dashboard
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+
+            <% } else { %>
+
+              <form action="/become-host" method="POST" id="hostActivationForm">
+
+                <label class="host-agreement">
+                  <input
+                    type="checkbox"
+                    id="hostAgreement"
+                    required
+                  >
+
+                  <span>
+                    I understand that becoming a host enables me to
+                    create and manage property listings using my
+                    existing account.
+                  </span>
+                </label>
+
+                <button
+                  type="submit"
+                  class="host-submit-button"
+                  id="hostSubmitButton"
+                  disabled
+                >
+                  <span>Start Hosting</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+              </form>
+
+            <% } %>
+
+            <a href="/" class="host-back-link">
+              <i class="fa-solid fa-arrow-left"></i>
+              Maybe later, take me back to Explore
+            </a>
+
+          </div>
+
+          <!-- RIGHT VISUAL -->
+          <div class="host-visual">
+
+            <div class="visual-decoration visual-decoration-one"></div>
+            <div class="visual-decoration visual-decoration-two"></div>
+
+            <div class="visual-top">
+              <span class="visual-tag">
+                <i class="fa-solid fa-heart"></i>
+                HOST WITH LOVE
+              </span>
+
+              <span class="visual-rating">
+                <i class="fa-solid fa-star"></i>
+                Your journey starts here
+              </span>
+            </div>
+
+            <div class="visual-main">
+
+              <div class="visual-house-icon">
+                <i class="fa-solid fa-house-chimney-window"></i>
+              </div>
+
+              <h2>
+                Hosting starts<br>
+                with you.
+              </h2>
+
+              <p>
+                Create your first listing, welcome guests and
+                build your hosting journey with Airbnb.
+              </p>
+
+              <div class="visual-dashboard">
+
+                <div class="visual-dashboard-item">
+                  <div class="dashboard-icon">
+                    <i class="fa-solid fa-house"></i>
+                  </div>
+
+                  <div>
+                    <strong>Properties</strong>
+                    <span>Manage your spaces</span>
+                  </div>
+
+                  <i class="fa-solid fa-chevron-right dashboard-arrow"></i>
+                </div>
+
+                <div class="visual-dashboard-item">
+                  <div class="dashboard-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                  </div>
+
+                  <div>
+                    <strong>Bookings</strong>
+                    <span>Manage reservations</span>
+                  </div>
+
+                  <i class="fa-solid fa-chevron-right dashboard-arrow"></i>
+                </div>
+
+                <div class="visual-dashboard-item">
+                  <div class="dashboard-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                  </div>
+
+                  <div>
+                    <strong>Overview</strong>
+                    <span>Track your hosting activity</span>
+                  </div>
+
+                  <i class="fa-solid fa-chevron-right dashboard-arrow"></i>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="visual-bottom">
+              <i class="fa-solid fa-shield-heart"></i>
+              <span>Your hosting journey, your way.</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="host-process-section">
+
+      <div class="host-container">
+
+        <div class="section-heading">
+          <span class="section-eyebrow">SIMPLE PROCESS</span>
+
+          <h2>Start hosting in three simple steps.</h2>
+
+          <p>
+            Your existing account is all you need to begin.
+          </p>
+        </div>
+
+        <div class="host-steps">
+
+          <div class="host-step-card">
+
+            <div class="step-icon">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+
+            <span class="step-number">STEP 01</span>
+
+            <h3>Activate Hosting</h3>
+
+            <p>
+              Enable hosting on your existing account.
+              No second account is required.
+            </p>
+
+          </div>
+
+          <div class="host-step-card">
+
+            <div class="step-icon">
+              <i class="fa-solid fa-house-circle-check"></i>
+            </div>
+
+            <span class="step-number">STEP 02</span>
+
+            <h3>Create Your Listing</h3>
+
+            <p>
+              Add your property details, photos, location
+              and pricing to create a listing.
+            </p>
+
+          </div>
+
+          <div class="host-step-card">
+
+            <div class="step-icon">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <span class="step-number">STEP 03</span>
+
+            <h3>Welcome Your Guests</h3>
+
+            <p>
+              Manage reservations and keep track of
+              your hosting activities.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOTTOM CTA -->
+    <section class="host-bottom-section">
+
+      <div class="host-container">
+
+        <div class="host-bottom-banner">
+
+          <div>
+            <span class="bottom-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+
+            <h2>Have a space to share?</h2>
+
+            <p>
+              Make your space part of someone's next great experience.
+            </p>
+          </div>
+
+          <% if (user && user.userType === 'host') { %>
+
+            <a href="/host-home-list" class="bottom-cta-button">
+              Open Dashboard
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          <% } else { %>
+
+            <a href="#hostActivationForm" class="bottom-cta-button">
+              Become a Host
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          <% } %>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script>
+    const hostAgreement = document.getElementById("hostAgreement");
+    const hostSubmitButton = document.getElementById("hostSubmitButton");
+    const hostActivationForm = document.getElementById("hostActivationForm");
+
+    if (hostAgreement && hostSubmitButton) {
+
+      hostAgreement.addEventListener("change", function () {
+        hostSubmitButton.disabled = !this.checked;
+      });
+
+    }
+
+    if (hostActivationForm && hostSubmitButton) {
+
+      hostActivationForm.addEventListener("submit", function () {
+
+        hostSubmitButton.disabled = true;
+
+        hostSubmitButton.innerHTML = `
+          <span>Activating your account...</span>
+          <i class="fa-solid fa-spinner fa-spin"></i>
+        `;
+
+      });
+
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,235 @@
+<%
+  const loggedIn = typeof isLoggedIn !== 'undefined' && isLoggedIn;
+  const currentUser = typeof user !== 'undefined' ? user : null;
+  const hostName = currentUser && currentUser.firstName
+    ? currentUser.firstName
+    : 'Host';
+%>
+
+<link rel="stylesheet" href="/css/host-header.css">
+
+<header class="airbnb-host-header">
+
+  <nav class="host-navbar">
+
+    <!-- LOGO -->
+    <a href="/host-home-list" class="host-brand">
+      <i class="fa-brands fa-airbnb"></i>
+      <span>airbnb</span>
+      <span class="host-brand-label">HOST</span>
+    </a>
+
+
+    <!-- DESKTOP NAVIGATION -->
+    <div class="host-desktop-nav">
+
+      <a href="/host-home-list" class="host-nav-link">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="/host-home-list#properties" class="host-nav-link">
+        <i class="fa-solid fa-house"></i>
+        <span>My Properties</span>
+      </a>
+
+      <a href="/host/reservations" class="host-nav-link">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>Reservations</span>
+      </a>
+
+      <a href="/host/earnings" class="host-nav-link">
+        <i class="fa-solid fa-wallet"></i>
+        <span>Earnings</span>
+      </a>
+
+      <a href="/add-home" class="host-nav-link host-add-link">
+        <i class="fa-solid fa-circle-plus"></i>
+        <span>Add Property</span>
+      </a>
+
+    </div>
+
+
+    <!-- DESKTOP PROFILE -->
+    <div class="host-desktop-profile">
+
+      <% if (loggedIn) { %>
+
+        <div class="host-user-info">
+
+          <div class="host-user-avatar">
+            <%= hostName.charAt(0).toUpperCase() %>
+          </div>
+
+          <div class="host-user-details">
+            <strong><%= hostName %></strong>
+            <span>Property Host</span>
+          </div>
+
+        </div>
+
+        <form action="/logout" method="POST">
+          <button type="submit" class="host-logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+          </button>
+        </form>
+
+      <% } else { %>
+
+        <a href="/login" class="host-login-button">
+          Host Login
+        </a>
+
+      <% } %>
+
+    </div>
+
+
+    <!-- MOBILE MENU BUTTON -->
+    <button
+      type="button"
+      id="hostMenuButton"
+      class="host-mobile-toggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="hostMobileMenu"
+    >
+      <i id="hostMenuIcon" class="fa-solid fa-bars"></i>
+    </button>
+
+  </nav>
+
+
+  <!-- MOBILE NAVIGATION -->
+  <div id="hostMobileMenu" class="host-mobile-menu">
+
+    <div class="host-mobile-links">
+
+      <a href="/host-home-list" class="host-mobile-link">
+        <i class="fa-solid fa-chart-line"></i>
+        Dashboard
+      </a>
+
+      <a href="/host-home-list#properties" class="host-mobile-link">
+        <i class="fa-solid fa-house"></i>
+        My Properties
+      </a>
+
+      <a href="/host/reservations" class="host-mobile-link">
+        <i class="fa-solid fa-calendar-check"></i>
+        Reservations
+      </a>
+
+      <a href="/host/earnings" class="host-mobile-link">
+        <i class="fa-solid fa-wallet"></i>
+        Earnings
+      </a>
+
+      <a href="/add-home" class="host-mobile-link">
+        <i class="fa-solid fa-circle-plus"></i>
+        Add Property
+      </a>
+
+    </div>
+
+
+    <div class="host-mobile-account">
+
+      <% if (loggedIn) { %>
+
+        <div class="host-mobile-user">
+          <div class="host-user-avatar">
+            <%= hostName.charAt(0).toUpperCase() %>
+          </div>
+
+          <div class="host-user-details">
+            <strong><%= hostName %></strong>
+            <span>Property Host</span>
+          </div>
+        </div>
+
+        <form action="/logout" method="POST">
+          <button type="submit" class="host-mobile-logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+          </button>
+        </form>
+
+      <% } else { %>
+
+        <a href="/login" class="host-login-button">
+          Host Login
+        </a>
+
+      <% } %>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<script>
+(function () {
+
+  const button = document.getElementById('hostMenuButton');
+  const menu = document.getElementById('hostMobileMenu');
+  const icon = document.getElementById('hostMenuIcon');
+
+  if (!button || !menu || !icon) return;
+
+  button.addEventListener('click', function () {
+
+    const isOpen = menu.classList.toggle('host-menu-open');
+
+    button.setAttribute('aria-expanded', String(isOpen));
+
+    button.setAttribute(
+      'aria-label',
+      isOpen ? 'Close navigation menu' : 'Open navigation menu'
+    );
+
+    icon.classList.toggle('fa-bars', !isOpen);
+    icon.classList.toggle('fa-xmark', isOpen);
+
+  });
+
+  // Close menu when clicking outside the header.
+  document.addEventListener('click', function (event) {
+
+    if (!event.target.closest('.airbnb-host-header')) {
+
+      menu.classList.remove('host-menu-open');
+
+      button.setAttribute('aria-expanded', 'false');
+
+      button.setAttribute('aria-label', 'Open navigation menu');
+
+      icon.classList.remove('fa-xmark');
+      icon.classList.add('fa-bars');
+
+    }
+
+  });
+
+  // Close mobile menu after selecting a navigation link.
+  menu.querySelectorAll('a').forEach(function (link) {
+
+    link.addEventListener('click', function () {
+
+      menu.classList.remove('host-menu-open');
+
+      button.setAttribute('aria-expanded', 'false');
+
+      icon.classList.remove('fa-xmark');
+      icon.classList.add('fa-bars');
+
+    });
+
+  });
+
+})();
+</script>

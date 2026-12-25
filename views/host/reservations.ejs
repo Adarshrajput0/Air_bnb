@@ -1,0 +1,572 @@
+<%- include('../partials/head', { pageTitle: pageTitle }) %>
+
+<link rel="stylesheet" href="/css/reservations.css">
+
+<body class="reservations-page">
+
+  <%- include('../partials/host-header', {
+    isLoggedIn: isLoggedIn,
+    user: user
+  }) %>
+
+  <main class="reservations-container">
+
+    <!-- PAGE HEADER -->
+    <section class="reservations-heading">
+
+      <div>
+        <span class="reservations-eyebrow">
+          <i class="fa-solid fa-house-chimney-user"></i>
+          HOST WORKSPACE
+        </span>
+
+        <h1>Reservations</h1>
+
+        <p>
+          Manage your bookings, connect with guests and keep track
+          of your property reservations.
+        </p>
+      </div>
+
+      <div class="reservation-count">
+        <div class="count-icon">
+          <i class="fa-solid fa-calendar-check"></i>
+        </div>
+
+        <div>
+          <strong><%= reservations ? reservations.length : 0 %></strong>
+          <span>Total reservations</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RESERVATIONS -->
+    <% if (reservations && reservations.length > 0) { %>
+
+      <section class="reservation-list">
+
+        <% reservations.forEach((booking) => { %>
+
+          <%
+            const status = booking.status || 'Pending';
+
+            const statusClass =
+              status === 'Confirmed' ? 'status-confirmed' :
+              status === 'Declined' ? 'status-declined' :
+              'status-pending';
+
+            const guestName = booking.user
+              ? `${booking.user.firstName || ''} ${booking.user.lastName || ''}`.trim()
+              : 'Guest account unavailable';
+
+            const checkIn = booking.checkInDate
+              ? new Date(booking.checkInDate)
+              : null;
+
+            const checkOut = booking.checkOutDate
+              ? new Date(booking.checkOutDate)
+              : null;
+
+            const validCheckIn = checkIn && !isNaN(checkIn.getTime());
+            const validCheckOut = checkOut && !isNaN(checkOut.getTime());
+          %>
+
+          <article class="reservation-card">
+
+            <!-- PROPERTY IMAGE -->
+            <div class="reservation-image">
+
+              <% if (booking.home && booking.home.photo) { %>
+
+                <img
+                  src="<%= booking.home.photo %>"
+                  alt="<%= booking.home.houseName || 'Property' %>"
+                  loading="lazy"
+                >
+
+              <% } else { %>
+
+                <div class="reservation-image-placeholder">
+                  <i class="fa-solid fa-house"></i>
+                  <span>Property image unavailable</span>
+                </div>
+
+              <% } %>
+
+              <span class="reservation-image-label">
+                <i class="fa-solid fa-house"></i>
+                PROPERTY
+              </span>
+
+            </div>
+
+            <!-- BOOKING DETAILS -->
+            <div class="reservation-details">
+
+              <div class="reservation-property-header">
+
+                <div>
+                  <span class="reservation-reference">
+                    BOOKING #<%= String(booking._id).slice(-8).toUpperCase() %>
+                  </span>
+
+                  <h2>
+                    <%= booking.home
+                      ? booking.home.houseName
+                      : 'Property unavailable' %>
+                  </h2>
+
+                  <p class="reservation-location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <%= booking.home && booking.home.location
+                      ? booking.home.location
+                      : 'Location unavailable' %>
+                  </p>
+                </div>
+
+                <span class="reservation-status <%= statusClass %>">
+                  <span class="status-dot"></span>
+                  <%= status %>
+                </span>
+
+              </div>
+
+              <!-- GUEST INFORMATION -->
+              <div class="reservation-info-grid">
+
+                <div class="reservation-info">
+
+                  <div class="info-icon guest-icon">
+                    <i class="fa-solid fa-user"></i>
+                  </div>
+
+                  <div>
+                    <span class="info-label">GUEST</span>
+                    <strong><%= guestName || 'Guest' %></strong>
+                    <small>
+                      <%= booking.user && booking.user.email
+                        ? booking.user.email
+                        : 'Email unavailable' %>
+                    </small>
+                  </div>
+
+                </div>
+
+                <div class="reservation-info">
+
+                  <div class="info-icon date-icon">
+                    <i class="fa-regular fa-calendar"></i>
+                  </div>
+
+                  <div>
+                    <span class="info-label">CHECK-IN</span>
+                    <strong>
+                      <%= validCheckIn
+                        ? checkIn.toLocaleDateString('en-IN', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric'
+                          })
+                        : 'Not specified' %>
+                    </strong>
+                  </div>
+
+                </div>
+
+                <div class="reservation-info">
+
+                  <div class="info-icon checkout-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                  </div>
+
+                  <div>
+                    <span class="info-label">CHECK-OUT</span>
+                    <strong>
+                      <%= validCheckOut
+                        ? checkOut.toLocaleDateString('en-IN', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric'
+                          })
+                        : 'Not specified' %>
+                    </strong>
+                  </div>
+
+                </div>
+
+                <div class="reservation-info">
+
+                  <div class="info-icon people-icon">
+                    <i class="fa-solid fa-users"></i>
+                  </div>
+
+                  <div>
+                    <span class="info-label">GUESTS</span>
+                    <strong>
+                      <%= booking.guests || 1 %>
+                      <%= Number(booking.guests || 1) === 1 ? 'Guest' : 'Guests' %>
+                    </strong>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- CARD FOOTER -->
+              <div class="reservation-footer">
+
+                <div class="reservation-price">
+
+                  <span>Total booking amount</span>
+
+                  <strong>
+                    ₹<%= Number(booking.totalPrice || 0).toLocaleString('en-IN') %>
+                  </strong>
+
+                </div>
+
+                <div class="reservation-actions">
+
+                  <% if (!['Confirmed', 'Declined'].includes(status)) { %>
+
+                    <!-- CONFIRM FORM -->
+                    <form
+                      method="POST"
+                      action="/host/reservations/<%= booking._id %>/status"
+                      onsubmit="return confirm('Are you sure you want to confirm this reservation?');"
+                    >
+
+                      <input
+                        type="hidden"
+                        name="status"
+                        value="Confirmed"
+                      >
+
+                      <button type="submit" class="confirm-button">
+                        <i class="fa-solid fa-check"></i>
+                        Confirm
+                      </button>
+
+                    </form>
+
+                    <!-- DECLINE MODAL TRIGGER -->
+                    <button
+                      type="button"
+                      class="decline-button open-decline-modal"
+                      data-booking-id="<%= booking._id %>"
+                      data-property-name="<%= booking.home ? booking.home.houseName : 'this property' %>"
+                      data-guest-name="<%= guestName %>"
+                    >
+                      <i class="fa-solid fa-xmark"></i>
+                      Decline
+                    </button>
+
+                  <% } else if (status === 'Confirmed') { %>
+
+                    <span class="completed-message">
+                      <i class="fa-solid fa-circle-check"></i>
+                      Reservation confirmed
+                    </span>
+
+                  <% } else { %>
+
+                    <span class="declined-message">
+                      <i class="fa-solid fa-circle-xmark"></i>
+                      Reservation declined
+                    </span>
+
+                  <% } %>
+
+                </div>
+
+              </div>
+
+              <!-- DECLINE REASON -->
+              <% if (status === 'Declined' && booking.cancellationReason) { %>
+
+                <div class="host-decline-reason">
+                  <div class="host-decline-reason-icon">
+                    <i class="fa-solid fa-comment-dots"></i>
+                  </div>
+
+                  <div>
+                    <strong>Reason for declining</strong>
+                    <p><%= booking.cancellationReason %></p>
+                  </div>
+                </div>
+
+              <% } %>
+
+            </div>
+
+          </article>
+
+        <% }); %>
+
+      </section>
+
+    <% } else { %>
+
+      <!-- EMPTY STATE -->
+      <section class="empty-reservations">
+
+        <div class="empty-illustration">
+          <div class="empty-circle">
+            <i class="fa-regular fa-calendar-xmark"></i>
+          </div>
+
+          <span class="empty-decoration decoration-one"></span>
+          <span class="empty-decoration decoration-two"></span>
+        </div>
+
+        <span class="empty-eyebrow">YOUR HOSTING JOURNEY</span>
+
+        <h2>No reservations yet</h2>
+
+        <p>
+          When guests book one of your properties, their reservation
+          details will appear here. Keep your listings attractive
+          and get ready to welcome your first guest!
+        </p>
+
+        <a href="/host-home-list" class="empty-action">
+          <i class="fa-solid fa-house"></i>
+          Manage My Properties
+        </a>
+
+      </section>
+
+    <% } %>
+
+  </main>
+
+
+  <!-- =====================================
+       DECLINE RESERVATION MODAL
+  ====================================== -->
+
+  <div
+    class="decline-modal"
+    id="declineModal"
+    aria-hidden="true"
+  >
+
+    <div class="decline-modal-overlay" id="declineModalOverlay"></div>
+
+    <div
+      class="decline-modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="declineModalTitle"
+    >
+
+      <button
+        type="button"
+        class="decline-modal-close"
+        id="closeDeclineModal"
+        aria-label="Close dialog"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="decline-modal-icon">
+        <i class="fa-solid fa-calendar-xmark"></i>
+      </div>
+
+      <span class="decline-modal-eyebrow">RESERVATION MANAGEMENT</span>
+
+      <h2 id="declineModalTitle">Decline reservation?</h2>
+
+      <p class="decline-modal-description">
+        You're about to decline the reservation for
+        <strong id="declinePropertyName">this property</strong>,
+        requested by <strong id="declineGuestName">the guest</strong>.
+      </p>
+
+      <div class="decline-warning">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>
+          The guest will be able to see the reason you provide
+          on their My Bookings page.
+        </span>
+      </div>
+
+      <form id="declineReservationForm" method="POST">
+
+        <input
+          type="hidden"
+          name="status"
+          value="Declined"
+        >
+
+        <label for="cancellationReason">
+          Reason for declining
+          <span>*</span>
+        </label>
+
+        <textarea
+          id="cancellationReason"
+          name="cancellationReason"
+          rows="4"
+          maxlength="500"
+          minlength="5"
+          required
+          placeholder="Explain why you cannot accept this reservation..."
+        ></textarea>
+
+        <div class="decline-character-count">
+          <span id="reasonCharacterCount">0</span>/500 characters
+        </div>
+
+        <div class="decline-modal-actions">
+
+          <button
+            type="button"
+            class="decline-cancel-button"
+            id="cancelDecline"
+          >
+            Go back
+          </button>
+
+          <button
+            type="submit"
+            class="decline-confirm-button"
+            id="confirmDecline"
+          >
+            <i class="fa-solid fa-xmark"></i>
+            Confirm decline
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- DECLINE MODAL JAVASCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const modal = document.getElementById("declineModal");
+      const overlay = document.getElementById("declineModalOverlay");
+
+      const closeButton = document.getElementById("closeDeclineModal");
+      const cancelButton = document.getElementById("cancelDecline");
+
+      const form = document.getElementById("declineReservationForm");
+
+      const reasonInput = document.getElementById("cancellationReason");
+      const characterCount = document.getElementById("reasonCharacterCount");
+
+      const propertyName = document.getElementById("declinePropertyName");
+      const guestName = document.getElementById("declineGuestName");
+
+      const confirmButton = document.getElementById("confirmDecline");
+
+      const openButtons = document.querySelectorAll(".open-decline-modal");
+
+      function openModal(button) {
+
+        const bookingId = button.dataset.bookingId;
+
+        if (!bookingId) return;
+
+        form.action = `/host/reservations/${encodeURIComponent(bookingId)}/status`;
+
+        propertyName.textContent = button.dataset.propertyName || "this property";
+        guestName.textContent = button.dataset.guestName || "the guest";
+
+        reasonInput.value = "";
+        characterCount.textContent = "0";
+
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        setTimeout(() => reasonInput.focus(), 100);
+
+      }
+
+      function closeModal() {
+
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+      }
+
+      openButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+          openModal(button);
+        });
+
+      });
+
+      closeButton.addEventListener("click", closeModal);
+      cancelButton.addEventListener("click", closeModal);
+      overlay.addEventListener("click", closeModal);
+
+      document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && modal.classList.contains("active")) {
+          closeModal();
+        }
+
+      });
+
+      reasonInput.addEventListener("input", () => {
+
+        characterCount.textContent = reasonInput.value.length;
+
+      });
+
+      form.addEventListener("submit", event => {
+
+        const reason = reasonInput.value.trim();
+
+        if (reason.length < 5) {
+
+          event.preventDefault();
+
+          reasonInput.setCustomValidity(
+            "Please provide a meaningful reason of at least 5 characters."
+          );
+
+          reasonInput.reportValidity();
+
+          return;
+
+        }
+
+        reasonInput.setCustomValidity("");
+
+        if (!confirm("Are you sure you want to decline this reservation?")) {
+          event.preventDefault();
+          return;
+        }
+
+        confirmButton.disabled = true;
+
+        confirmButton.innerHTML = `
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          Processing...
+        `;
+
+      });
+
+      reasonInput.addEventListener("input", () => {
+        reasonInput.setCustomValidity("");
+      });
+
+    });
+  </script>
+
+</body>
+</html>

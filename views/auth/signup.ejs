@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Airbnb</title>
+
+    <link rel="stylesheet" href="/css/signup.css">
+
+<!-- Professional validation notification -->
+<link rel="stylesheet" href="/css/validation.css?v=3">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="signup-wrapper">
+
+        <!-- LEFT SIDE: BRAND SECTION -->
+
+        <div class="brand-section">
+
+            <div class="brand-logo">
+                <i class="fa-solid fa-house"></i>
+                <span>airbnb</span>
+            </div>
+
+            <div class="brand-content">
+
+                <span class="welcome-tag">
+                    <i class="fa-solid fa-heart"></i>
+                    YOUR JOURNEY STARTS HERE
+                </span>
+
+                <h1>
+                    Find a place
+                    <span>where you belong.</span>
+                </h1>
+
+                <p>
+                    Discover beautiful homes, connect with amazing hosts,
+                    and make unforgettable memories wherever life takes you.
+                </p>
+
+                <div class="brand-features">
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-house-chimney"></i>
+                        </div>
+
+                        <div>
+                            <h4>Unique stays</h4>
+                            <p>Find a home away from home.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+
+                        <div>
+                            <h4>Travel with confidence</h4>
+                            <p>Enjoy a comfortable experience.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+
+                        <div>
+                            <h4>Explore everywhere</h4>
+                            <p>Discover places worth remembering.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+                <span>Made for people. Made for memories.</span>
+                <i class="fa-solid fa-heart"></i>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: SIGNUP FORM -->
+
+        <div class="form-section">
+
+            <div class="form-container">
+
+                <div class="mobile-logo">
+                    <i class="fa-solid fa-house"></i>
+                    <span>airbnb</span>
+                </div>
+
+                <div class="form-heading">
+
+                    <span class="form-label">GET STARTED FOR FREE</span>
+
+                    <h2>Create your account</h2>
+
+                    <p>
+                        Join our community and start exploring.
+                    </p>
+
+                </div>
+
+
+                <!-- ERROR MESSAGE -->
+
+                <% if (typeof errors !== "undefined" && errors.length > 0) { %>
+
+  <div class="validation-alert" role="alert">
+
+    <div class="validation-alert-icon">
+      <i class="fa-solid fa-exclamation"></i>
+    </div>
+
+    <div class="validation-alert-content">
+
+      <h3 class="validation-alert-title">
+        Please check the following information
+      </h3>
+
+      <ul class="validation-alert-list">
+
+        <% errors.forEach((err) => { %>
+
+          <li>
+            <i class="fa-solid fa-circle"></i>
+
+            <span>
+              <%= typeof err === "string" ? err : err.msg %>
+            </span>
+          </li>
+
+        <% }) %>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+<% } %>
+                
+
+
+                <!-- SIGNUP FORM -->
+
+                <form action="/signup" method="POST">
+
+                    <!-- NAME FIELDS -->
+
+                    <div class="name-row">
+
+                        <div class="form-group">
+
+                            <label for="firstName">First Name</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-regular fa-user input-icon"></i>
+
+                                <input
+                                    type="text"
+                                    id="firstName"
+                                    name="firstName"
+                                    value="<%= oldInput.firstName || '' %>"
+                                    placeholder="John"
+                                    autocomplete="given-name"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="lastName">Last Name</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-regular fa-user input-icon"></i>
+
+                                <input
+                                    type="text"
+                                    id="lastName"
+                                    name="lastName"
+                                    value="<%= oldInput.lastName || '' %>"
+                                    placeholder="Doe"
+                                    autocomplete="family-name"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope input-icon"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                value="<%= oldInput.email || '' %>"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock input-icon"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a strong password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('password', this)"
+                                aria-label="Show password"
+                            >
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+
+                        </div>
+
+                        <small class="input-hint">
+                            Use a password that is difficult to guess.
+                        </small>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock input-icon"></i>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Enter your password again"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('confirmPassword', this)"
+                                aria-label="Show confirm password"
+                            >
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TERMS -->
+
+                    <div class="terms">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            required
+                        >
+
+                        <label for="terms">
+
+                            I agree to the
+                            <a href="#">Terms & Conditions</a>
+                            and
+                            <a href="#">Privacy Policy</a>.
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button type="submit" class="register-btn">
+
+                        Create Account
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN LINK -->
+
+                <div class="login-section">
+
+                    <p>
+                        Already have an account?
+                        <a href="/login">Log in</a>
+                    </p>
+
+                </div>
+
+
+                <div class="secure-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Your information is safe and secure with us.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PASSWORD VISIBILITY SCRIPT -->
+
+    <script>
+
+        function togglePassword(inputId, button) {
+
+            const input = document.getElementById(inputId);
+
+            const icon = button.querySelector("i");
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+
+                button.setAttribute("aria-label", "Hide password");
+
+            } else {
+
+                input.type = "password";
+
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+
+                button.setAttribute("aria-label", "Show password");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

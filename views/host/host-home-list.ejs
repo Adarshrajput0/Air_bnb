@@ -1,0 +1,446 @@
+<%- include('../partials/head', { pageTitle: 'Host Dashboard | Airbnb' }) %>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/css/output.css">
+<link rel="stylesheet" href="/css/output.css">
+
+<body class="min-h-screen bg-gradient-to-b from-rose-50 via-white to-gray-50 font-sans">
+
+   
+
+    <%- include('../partials/host-header', {
+    isLoggedIn: isLoggedIn,
+    user: user
+}) %>
+
+    <main class="min-h-screen pb-20">
+
+        <%
+            const homes = typeof registeredHomes !== 'undefined' && Array.isArray(registeredHomes)
+                ? registeredHomes
+                : [];
+        %>
+
+        <!-- HERO SECTION -->
+        <section class="max-w-7xl mx-auto px-6 pt-16">
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+
+                <div>
+
+                    <span class="text-rose-500 font-bold text-sm tracking-widest uppercase">
+                        HOST MANAGEMENT
+                    </span>
+
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mt-3">
+                        Your Hosting <span class="text-rose-500">Dashboard.</span>
+                    </h1>
+
+                    <p class="mt-4 text-gray-500 text-lg max-w-2xl">
+                        Manage your properties, update your listings and keep your hosting experience running smoothly.
+                    </p>
+
+                </div>
+
+                <a href="/add-home"
+                   class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-rose-500 text-white font-bold shadow-lg hover:bg-rose-600 hover:-translate-y-1 transition">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Property
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="max-w-7xl mx-auto px-6 mt-12">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- TOTAL PROPERTIES -->
+                <div class="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm hover:shadow-lg transition">
+
+                    <div class="flex justify-between items-center">
+
+                        <div>
+                            <p class="text-gray-500 text-sm font-semibold">
+                                Total Properties
+                            </p>
+
+                            <h2 class="text-4xl font-extrabold text-gray-900 mt-3">
+                                <%= homes.length %>
+                            </h2>
+                        </div>
+
+                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+
+                    </div>
+
+                    <p class="text-gray-400 text-sm mt-4">
+                        Properties listed by you
+                    </p>
+
+                </div>
+
+
+                <!-- HOST STATUS -->
+                <div class="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm hover:shadow-lg transition">
+
+                    <div class="flex justify-between items-center">
+
+                        <div>
+                            <p class="text-gray-500 text-sm font-semibold">
+                                Hosting Status
+                            </p>
+
+                            <h2 class="text-2xl font-extrabold text-emerald-600 mt-3">
+                                <%= homes.length > 0 ? 'Active' : 'Getting Started' %>
+                            </h2>
+                        </div>
+
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                    </div>
+
+                    <p class="text-gray-400 text-sm mt-4">
+                        Your property management overview
+                    </p>
+
+                </div>
+
+
+                <!-- QUICK ACTION -->
+                <div class="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm hover:shadow-lg transition">
+
+                    <div class="flex justify-between items-center">
+
+                        <div>
+                            <p class="text-gray-500 text-sm font-semibold">
+                                Quick Action
+                            </p>
+
+                            <h2 class="text-xl font-extrabold text-gray-900 mt-3">
+                                Add a Listing
+                            </h2>
+                        </div>
+
+                        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+
+                    </div>
+
+                    <a href="/add-home" class="inline-block mt-4 text-sm font-bold text-rose-500 hover:text-rose-700">
+                        Create new listing →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROPERTY LISTINGS -->
+        <section class="max-w-7xl mx-auto px-6 mt-20">
+
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-5 mb-10">
+
+                <div>
+
+                    <span class="text-rose-500 text-sm font-bold tracking-widest uppercase">
+                        YOUR COLLECTION
+                    </span>
+
+                    <h2 class="text-3xl font-extrabold text-gray-900 mt-2">
+                        Your Properties
+                    </h2>
+
+                    <p class="text-gray-500 mt-2">
+                        View, edit and manage your property listings.
+                    </p>
+
+                </div>
+
+                <span class="px-5 py-2 rounded-full bg-rose-50 text-rose-600 text-sm font-bold">
+                    <%= homes.length %>
+                    <%= homes.length === 1 ? 'Property' : 'Properties' %>
+                </span>
+
+            </div>
+
+
+            <% if (homes.length > 0) { %>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <% homes.forEach(home => { %>
+
+                        <article class="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+
+                            <!-- PROPERTY IMAGE -->
+                            <!-- PROPERTY PHOTO GALLERY -->
+
+<%
+  const propertyPhotos = Array.isArray(home.photos) && home.photos.length
+    ? home.photos
+    : (home.photo ? [home.photo] : []);
+%>
+
+<div class="relative h-64 overflow-hidden bg-gray-100">
+
+  <% if (propertyPhotos.length > 0) { %>
+
+    <div class="property-gallery">
+
+      <% propertyPhotos.slice(0, 5).forEach((photo, index) => { %>
+
+        <div class="gallery-item gallery-item-<%= index + 1 %>">
+
+          <img
+            src="<%= photo %>"
+            alt="<%= home.houseName || 'Property' %> - Photo <%= index + 1 %>"
+            loading="lazy"
+          >
+
+        </div>
+
+      <% }); %>
+
+    </div>
+
+    <!-- TOTAL PHOTO COUNT -->
+
+    <% if (propertyPhotos.length > 1) { %>
+
+      <span class="absolute bottom-4 right-4 bg-black/70 text-white px-3 py-2 rounded-lg text-xs font-bold z-10">
+
+        <i class="fa-regular fa-images mr-1"></i>
+
+        <%= propertyPhotos.length %> Photos
+
+      </span>
+
+    <% } %>
+
+  <% } else { %>
+
+    <div class="w-full h-full flex items-center justify-center text-gray-400">
+
+      <i class="fa-solid fa-house text-5xl"></i>
+
+    </div>
+
+  <% } %>
+
+
+  <!-- PRICE -->
+
+  <span class="absolute top-4 right-4 bg-white/95 backdrop-blur px-4 py-2 rounded-full text-sm font-extrabold text-gray-900 shadow z-10">
+
+    ₹<%= Number(home.price || 0).toLocaleString('en-IN') %>
+
+    <span class="text-gray-500 font-normal">/ night</span>
+
+  </span>
+
+
+  <!-- LISTING BADGE -->
+
+  <span class="absolute top-4 left-4 bg-white px-3 py-2 rounded-full text-xs font-bold text-emerald-600 shadow z-10">
+
+    <i class="fa-solid fa-circle-check mr-1"></i>
+
+    Your Listing
+
+  </span>
+
+</div>
+
+
+                            <!-- PROPERTY DETAILS -->
+                            <div class="p-6">
+
+                                <div class="flex items-start justify-between gap-3">
+
+                                    <h3 class="text-xl font-extrabold text-gray-900 group-hover:text-rose-500 transition">
+
+                                        <%= home.houseName || 'Unnamed Property' %>
+
+                                    </h3>
+
+                                    <span class="flex items-center gap-1 text-sm font-bold text-gray-800 whitespace-nowrap">
+
+                                        <i class="fa-solid fa-star text-yellow-400"></i>
+                                        <%= home.rating || 'New' %>
+
+                                    </span>
+
+                                </div>
+
+
+                                <!-- LOCATION -->
+                                <p class="mt-3 text-sm text-gray-500">
+
+                                    <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>
+                                    <%= home.location || 'Location unavailable' %>
+
+                                </p>
+
+
+                                <!-- PROPERTY TYPE -->
+                                <div class="flex flex-wrap gap-2 mt-4">
+
+                                    <span class="px-3 py-2 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">
+
+                                        <i class="fa-solid fa-house mr-1"></i>
+                                        <%= home.propertytype || 'Property' %>
+
+                                    </span>
+
+                                    <span class="px-3 py-2 rounded-lg bg-gray-100 text-gray-600 text-xs font-bold">
+
+                                        <i class="fa-solid fa-users mr-1"></i>
+                                        <%= home.maxguest || 1 %> Guests
+
+                                    </span>
+
+                                </div>
+
+
+                                <!-- DESCRIPTION -->
+                                <p class="mt-4 text-sm text-gray-500 leading-relaxed line-clamp-3">
+
+                                    <%= home.description || 'No property description available.' %>
+
+                                </p>
+
+
+                                <div class="border-t border-gray-100 my-5"></div>
+
+
+                                <!-- ACTION BUTTONS -->
+                                <div class="flex items-center gap-3">
+
+                                    <!-- EDIT -->
+                                    <a
+                                        href="/edithome/<%= home._id %>?editing=true"
+                                        class="flex-1 text-center px-4 py-3 rounded-xl bg-rose-500 text-white text-sm font-bold hover:bg-rose-600 transition"
+                                    >
+
+                                        <i class="fa-solid fa-pen-to-square mr-1"></i>
+                                        Edit
+
+                                    </a>
+
+
+                                    <!-- DELETE -->
+                                    <form
+                                        action="/delete-home/<%= home._id %>"
+                                        method="POST"
+                                        class="flex-1"
+                                        onsubmit="return confirm('Are you sure you want to delete this property? This action cannot be undone.');"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="w-full px-4 py-3 rounded-xl bg-gray-100 text-gray-700 text-sm font-bold hover:bg-red-50 hover:text-red-600 transition"
+                                        >
+
+                                            <i class="fa-solid fa-trash-can mr-1"></i>
+                                            Delete
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+
+            <% } else { %>
+
+
+                <!-- EMPTY STATE -->
+                <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-gray-100 shadow-sm text-center px-8 py-16">
+
+                    <div class="w-24 h-24 mx-auto rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-4xl">
+
+                        <i class="fa-solid fa-house-circle-check"></i>
+
+                    </div>
+
+                    <h3 class="text-2xl font-extrabold text-gray-900 mt-7">
+
+                        You haven't listed any properties yet.
+
+                    </h3>
+
+                    <p class="text-gray-500 mt-3 leading-relaxed">
+
+                        Start your hosting journey by adding your first property.
+                        Share your space and welcome guests from around the world.
+
+                    </p>
+
+                    <a href="/add-home"
+                       class="inline-flex items-center gap-2 mt-8 px-8 py-4 rounded-full bg-rose-500 text-white font-bold shadow-lg hover:bg-rose-600 transition">
+
+                        <i class="fa-solid fa-plus"></i>
+                        List Your Property
+
+                    </a>
+
+                </div>
+
+
+            <% } %>
+
+        </section>
+
+
+        <!-- BOTTOM BANNER -->
+        <section class="max-w-7xl mx-auto px-6 mt-20">
+
+            <div class="rounded-3xl bg-gradient-to-r from-rose-500 to-pink-500 px-8 py-12 md:py-16 text-center text-white">
+
+                <i class="fa-solid fa-house-chimney text-4xl mb-5"></i>
+
+                <h2 class="text-3xl md:text-4xl font-extrabold">
+                    Hosting starts with a great place.
+                </h2>
+
+                <p class="mt-4 text-rose-50 text-lg">
+                    Manage your listings and make every guest's stay memorable.
+                </p>
+
+                <a href="/add-home"
+                   class="inline-flex items-center gap-2 mt-8 px-8 py-3 bg-white text-rose-500 rounded-full font-bold hover:bg-rose-50 transition">
+
+                    Add Another Property
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

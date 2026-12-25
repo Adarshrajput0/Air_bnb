@@ -1,0 +1,542 @@
+<%- include('../partials/head', {
+  pageTitle: 'Discover Beautiful Stays | Airbnb'
+}) %>
+
+<body class="home-page">
+
+<!-- NAVBAR -->
+<%- include('../partials/header', {
+  isLoggedIn: isLoggedIn,
+  user: user
+}) %>
+
+<%
+  const homes = typeof registeredHomes !== "undefined" && Array.isArray(registeredHomes)
+    ? registeredHomes
+    : [];
+%>
+
+<main>
+
+  <!-- HERO SECTION -->
+  <section class="home-hero">
+    <div class="home-hero-container">
+
+      <div class="home-hero-content">
+
+        <span class="home-eyebrow">
+          <i class="fa-solid fa-sparkles"></i>
+          FIND YOUR PERFECT GETAWAY
+        </span>
+
+        <h1>
+          Find a place<br>
+          to call <span>home.</span>
+        </h1>
+
+        <p>
+          Discover beautiful homes, unique stays and unforgettable
+          experiences. Your next favourite destination is just
+          a booking away.
+        </p>
+
+        <div class="home-hero-buttons">
+          <a href="#properties" class="home-primary-button">
+            Explore Stays
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+          <a href="#categories" class="home-secondary-button">
+            Discover Properties
+          </a>
+        </div>
+
+        <div class="home-stats">
+
+          <div class="home-stat">
+            <h3><%= homes.length %></h3>
+            <p>Beautiful Stays</p>
+          </div>
+
+          <div class="home-stat-divider"></div>
+
+          <div class="home-stat">
+            <h3>50+</h3>
+            <p>Happy Guests</p>
+          </div>
+
+          <div class="home-stat-divider"></div>
+
+          <div class="home-stat">
+            <h3>4.8 <i class="fa-solid fa-star"></i></h3>
+            <p>Average Rating</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="home-hero-image">
+
+        <img
+          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=85"
+          alt="Beautiful modern holiday home"
+        >
+
+        <div class="home-image-overlay">
+          <p>Somewhere beautiful awaits</p>
+          <h2>Make yourself at home.</h2>
+        </div>
+
+        <div class="home-floating-card">
+
+          <div class="home-floating-icon">
+            <i class="fa-solid fa-house"></i>
+          </div>
+
+          <div>
+            <h4>Your next stay</h4>
+            <p>Starts right here.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SEARCH SECTION -->
+  <section class="home-search-section">
+
+    <form action="/homes" method="GET" class="home-search-inner">
+
+      <div class="home-search-field">
+        <label for="searchLocation">
+          <i class="fa-solid fa-location-dot"></i>
+          Location
+        </label>
+
+        <input
+          type="text"
+          id="searchLocation"
+          name="location"
+          placeholder="Where are you going?"
+        >
+      </div>
+
+      <div class="home-search-field">
+        <label for="checkIn">
+          <i class="fa-regular fa-calendar"></i>
+          Check in
+        </label>
+
+        <input
+          type="date"
+          id="checkIn"
+          name="checkIn"
+        >
+      </div>
+
+      <div class="home-search-field">
+        <label for="checkOut">
+          <i class="fa-regular fa-calendar"></i>
+          Check out
+        </label>
+
+        <input
+          type="date"
+          id="checkOut"
+          name="checkOut"
+        >
+      </div>
+
+      <div class="home-search-field">
+        <label for="guests">
+          <i class="fa-solid fa-users"></i>
+          Guests
+        </label>
+
+        <input
+          type="number"
+          id="guests"
+          name="guests"
+          min="1"
+          max="30"
+          value="2"
+        >
+      </div>
+
+      <button type="submit" class="home-search-button">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Search</span>
+      </button>
+
+    </form>
+
+  </section>
+
+
+  <!-- CATEGORIES -->
+  <section id="categories" class="home-categories">
+
+    <div class="home-section-container">
+
+      <div class="home-section-heading">
+        <span class="home-eyebrow">EXPLORE MORE</span>
+
+        <h2>Find stays by category</h2>
+
+        <p>
+          Discover spaces that match your travel style.
+        </p>
+      </div>
+
+      <div class="home-category-list">
+
+        <a href="#properties" class="home-category active">
+          <span class="home-category-icon">🏡</span>
+          <span>All stays</span>
+        </a>
+
+        <a href="#properties" class="home-category">
+          <span class="home-category-icon">🏢</span>
+          <span>Apartments</span>
+        </a>
+
+        <a href="#properties" class="home-category">
+          <span class="home-category-icon">🏰</span>
+          <span>Villas</span>
+        </a>
+
+        <a href="#properties" class="home-category">
+          <span class="home-category-icon">🏖️</span>
+          <span>Beachfront</span>
+        </a>
+
+        <a href="#properties" class="home-category">
+          <span class="home-category-icon">🌲</span>
+          <span>Cabins</span>
+        </a>
+
+        <a href="#properties" class="home-category">
+          <span class="home-category-icon">🏠</span>
+          <span>Private rooms</span>
+        </a>
+
+        <a href="#properties" class="home-category">
+          <span class="home-category-icon">✨</span>
+          <span>Unique stays</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PROPERTY LISTINGS -->
+  <section id="properties" class="home-listings">
+
+    <div class="home-section-container">
+
+      <div class="home-section-heading home-listing-heading">
+
+        <div>
+          <span class="home-eyebrow">HANDPICKED FOR YOU</span>
+
+          <h2>Discover beautiful stays</h2>
+
+          <p>
+            Find your perfect space for your next adventure.
+          </p>
+        </div>
+
+        <span class="home-listing-count">
+          <i class="fa-solid fa-house"></i>
+          <%= homes.length %> Properties
+        </span>
+
+      </div>
+
+
+      <% if (homes.length > 0) { %>
+
+        <div class="home-property-grid">
+
+          <% homes.forEach(home => { %>
+
+            <article class="home-property-card">
+
+              <a
+                href="/homes/<%= home._id %>"
+                class="home-property-image"
+              >
+
+                <img
+                  src="<%= home.photo || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80' %>"
+                  alt="<%= home.houseName || 'Beautiful property' %>"
+                  loading="lazy"
+                >
+
+                <span class="home-property-badge">
+                  <i class="fa-solid fa-heart"></i>
+                  Guest favourite
+                </span>
+
+              </a>
+
+
+              <div class="home-property-info">
+
+                <div class="home-property-title-row">
+
+                  <h3>
+                    <%= home.location || 'Location unavailable' %>
+                  </h3>
+
+                  <span class="home-property-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <%= home.rating ? home.rating : 'New' %>
+                  </span>
+
+                </div>
+
+                <p class="home-property-name">
+                  <%= home.houseName || 'Beautiful stay' %>
+                </p>
+
+                <p class="home-property-type">
+                  <i class="fa-solid fa-house"></i>
+                  <%= home.propertytype || 'Property' %>
+                </p>
+
+                <p class="home-property-guests">
+                  <i class="fa-solid fa-users"></i>
+                  Up to <%= home.maxguest || 1 %> guests
+                </p>
+
+                <div class="home-property-bottom">
+
+                  <p class="home-property-price">
+                    ₹<%= Number(home.price || 0).toLocaleString('en-IN') %>
+                    <span>/ night</span>
+                  </p>
+
+                  <a href="/homes/<%= home._id %>">
+                    View Details
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </a>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          <% }) %>
+
+        </div>
+
+
+      <% } else { %>
+
+        <div class="home-empty-state">
+
+          <div class="home-empty-icon">
+            <i class="fa-solid fa-house-circle-check"></i>
+          </div>
+
+          <h3>No stays available right now</h3>
+
+          <p>
+            We're always looking for beautiful places to share.
+            Please check back soon for new properties.
+          </p>
+
+          <a href="#categories">
+            Explore categories
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </div>
+
+      <% } %>
+
+    </div>
+
+  </section>
+
+
+  <!-- BENEFITS -->
+  <section class="home-benefits">
+
+    <div class="home-section-container">
+
+      <div class="home-section-heading home-benefits-heading">
+
+        <span class="home-eyebrow">
+          THE BETTER WAY TO TRAVEL
+        </span>
+
+        <h2>More than just a place to stay</h2>
+
+        <p>
+          We make discovering your next accommodation
+          simple, comfortable and memorable.
+        </p>
+
+      </div>
+
+
+      <div class="home-benefit-grid">
+
+        <div class="home-benefit-card">
+
+          <div class="home-benefit-icon">
+            <i class="fa-solid fa-house"></i>
+          </div>
+
+          <h3>Unique places</h3>
+
+          <p>
+            Discover beautiful properties and comfortable
+            spaces that make every journey special.
+          </p>
+
+        </div>
+
+
+        <div class="home-benefit-card">
+
+          <div class="home-benefit-icon">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+
+          <h3>Comfort comes first</h3>
+
+          <p>
+            Find a place that feels like home, whether
+            you're travelling alone or with loved ones.
+          </p>
+
+        </div>
+
+
+        <div class="home-benefit-card">
+
+          <div class="home-benefit-icon">
+            <i class="fa-solid fa-star"></i>
+          </div>
+
+          <h3>Memorable experiences</h3>
+
+          <p>
+            Make every stay meaningful and create
+            memories worth remembering.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FINAL CTA -->
+  <section class="home-final-cta">
+
+    <div class="home-cta-content">
+
+      <span>YOUR JOURNEY BEGINS HERE</span>
+
+      <h2>
+        Somewhere new.<br>
+        Something unforgettable.
+      </h2>
+
+      <p>
+        Your perfect stay is waiting.
+        Explore beautiful properties and start planning
+        your next adventure.
+      </p>
+
+      <a href="#properties">
+        Find Your Stay
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+    </div>
+
+    <div class="home-cta-decoration"></div>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="home-footer">
+
+  <div class="home-footer-inner">
+
+    <a href="/" class="home-footer-logo">
+      <i class="fa-solid fa-house"></i>
+      airbnb
+    </a>
+
+    <p>
+      Find your place. Make yourself at home.
+    </p>
+
+    <span>
+      © <%= new Date().getFullYear() %> Airbnb. All rights reserved.
+    </span>
+
+  </div>
+
+</footer>
+
+
+<!-- SEARCH DATE VALIDATION -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+
+    const checkInInput = document.getElementById("checkIn");
+    const checkOutInput = document.getElementById("checkOut");
+
+    if (!checkInInput || !checkOutInput) return;
+
+    // Use local date instead of UTC to avoid timezone date issues.
+    const today = new Date();
+    const localToday = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    checkInInput.min = localToday;
+    checkOutInput.min = localToday;
+
+    checkInInput.addEventListener("change", function () {
+
+      checkOutInput.min = this.value || localToday;
+
+      if (
+        checkOutInput.value &&
+        checkOutInput.value <= this.value
+      ) {
+        checkOutInput.value = "";
+      }
+
+    });
+
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,807 @@
+/* =========================================
+   BECOME A HOST — AIRBNB DESIGN
+========================================= */
+
+:root {
+  --host-primary: #ff385c;
+  --host-primary-dark: #e31c5f;
+  --host-text: #222222;
+  --host-muted: #717171;
+  --host-border: #ebebeb;
+  --host-background: #ffffff;
+  --host-soft: #fff5f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.become-host-page {
+  margin: 0;
+  background: #ffffff;
+  color: var(--host-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.become-host-page a {
+  text-decoration: none;
+}
+
+.host-container {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.host-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 0 75px;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(255, 56, 92, 0.07),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #fff8f8 0%, #ffffff 55%, #fff5f6 100%);
+}
+
+.host-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 65px;
+}
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.host-content {
+  width: 100%;
+  max-width: 570px;
+}
+
+.host-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid #ffd5dc;
+  border-radius: 50px;
+  background: #ffffff;
+  color: var(--host-primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.host-eyebrow i {
+  font-size: 15px;
+}
+
+.host-content h1 {
+  margin: 24px 0 17px;
+  color: #222222;
+  font-size: clamp(40px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -2.6px;
+}
+
+.host-content h1 span {
+  color: var(--host-primary);
+}
+
+.host-description {
+  max-width: 510px;
+  margin: 0;
+  color: #717171;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   BENEFITS
+========================================= */
+
+.host-benefits {
+  display: grid;
+  gap: 15px;
+  margin: 27px 0;
+}
+
+.host-benefit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #444444;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.benefit-icon {
+  display: flex;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffe7ec;
+  color: var(--host-primary);
+  font-size: 11px;
+}
+
+/* =========================================
+   ACCOUNT CARD
+========================================= */
+
+.host-account-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  margin: 28px 0 19px;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.035);
+}
+
+.host-avatar {
+  display: flex;
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffe5eb;
+  color: var(--host-primary-dark);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.host-account-details {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-label {
+  color: #999999;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.host-account-details strong {
+  overflow: hidden;
+  color: #222222;
+  font-size: 15px;
+  text-overflow: ellipsis;
+}
+
+.host-account-details > span:last-child {
+  overflow: hidden;
+  color: #777777;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.account-verified {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #159b62;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-verified i {
+  font-size: 17px;
+}
+
+/* =========================================
+   AGREEMENT CHECKBOX
+========================================= */
+
+.host-agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 20px 0;
+  color: #666666;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.host-agreement input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--host-primary);
+  cursor: pointer;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.host-submit-button {
+  display: flex;
+  width: 100%;
+  min-height: 55px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(100deg, #ff385c, #e31c5f);
+  box-shadow: 0 8px 20px rgba(255, 56, 92, 0.16);
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  transition: 0.25s ease;
+}
+
+.host-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(255, 56, 92, 0.25);
+}
+
+.host-submit-button:disabled {
+  background: #f39aaa;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.host-submit-button i {
+  font-size: 14px;
+}
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.host-success-box {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  margin: 20px 0;
+  border: 1px solid #b7ebcd;
+  border-radius: 14px;
+  background: #f0fdf4;
+}
+
+.success-icon {
+  display: flex;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.host-success-box strong {
+  color: #166534;
+  font-size: 14px;
+}
+
+.host-success-box p {
+  margin: 5px 0 0;
+  color: #43845b;
+  font-size: 12px;
+}
+
+/* =========================================
+   BACK LINK
+========================================= */
+
+.host-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: #717171;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.host-back-link:hover {
+  color: var(--host-primary);
+}
+
+/* =========================================
+   RIGHT VISUAL PANEL
+========================================= */
+
+.host-visual {
+  position: relative;
+  display: flex;
+  min-height: 570px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #ff385c 0%, #d91e61 48%, #8f174e 100%);
+  box-shadow: 0 25px 60px rgba(185, 30, 85, 0.19);
+  color: #ffffff;
+}
+
+.visual-decoration {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.visual-decoration-one {
+  top: -120px;
+  right: -110px;
+  width: 330px;
+  height: 330px;
+}
+
+.visual-decoration-two {
+  bottom: -170px;
+  left: -100px;
+  width: 360px;
+  height: 360px;
+}
+
+.visual-top,
+.visual-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.visual-tag,
+.visual-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.visual-tag {
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.visual-rating {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.visual-rating i {
+  color: #ffdf7e;
+}
+
+.visual-main {
+  position: relative;
+  z-index: 1;
+  max-width: 430px;
+  margin: 32px auto;
+  text-align: center;
+}
+
+.visual-house-icon {
+  display: flex;
+  width: 88px;
+  height: 88px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 27px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 30px rgba(80, 0, 30, 0.1);
+  font-size: 37px;
+}
+
+.visual-main h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.visual-main > p {
+  max-width: 330px;
+  margin: 13px auto 25px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   DASHBOARD PREVIEW
+========================================= */
+
+.visual-dashboard {
+  overflow: hidden;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 19px;
+  background: rgba(255, 255, 255, 0.12);
+  text-align: left;
+  backdrop-filter: blur(10px);
+}
+
+.visual-dashboard-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.17);
+}
+
+.visual-dashboard-item:last-child {
+  border-bottom: none;
+}
+
+.dashboard-icon {
+  display: flex;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 15px;
+}
+
+.visual-dashboard-item > div:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.visual-dashboard-item strong {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.visual-dashboard-item span {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 10px;
+}
+
+.dashboard-arrow {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+}
+
+.visual-bottom {
+  justify-content: center;
+  padding-top: 19px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.visual-bottom i {
+  font-size: 15px;
+}
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.host-process-section {
+  padding: 85px 0 95px;
+  background: #ffffff;
+}
+
+.section-heading {
+  margin-bottom: 43px;
+  text-align: center;
+}
+
+.section-eyebrow {
+  color: var(--host-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  margin: 13px 0 10px;
+  color: #222222;
+  font-size: clamp(27px, 3vw, 37px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #777777;
+  font-size: 14px;
+}
+
+.host-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.host-step-card {
+  padding: 30px 26px;
+  border: 1px solid #eeeeee;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.035);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.host-step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.07);
+}
+
+.step-icon {
+  display: flex;
+  width: 54px;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  background: #fff0f3;
+  color: var(--host-primary);
+  font-size: 21px;
+}
+
+.step-number {
+  color: var(--host-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.host-step-card h3 {
+  margin: 10px 0;
+  color: #222222;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.host-step-card p {
+  margin: 0;
+  color: #777777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   BOTTOM CTA
+========================================= */
+
+.host-bottom-section {
+  padding: 0 0 80px;
+  background: #ffffff;
+}
+
+.host-bottom-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 42px 48px;
+  border-radius: 25px;
+  background: linear-gradient(115deg, #252525, #414141);
+  color: #ffffff;
+}
+
+.bottom-eyebrow {
+  color: #ff9eae;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.host-bottom-banner h2 {
+  margin: 11px 0 8px;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.host-bottom-banner p {
+  margin: 0;
+  color: #cccccc;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.bottom-cta-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 23px;
+  border-radius: 50px;
+  background: var(--host-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.25s ease;
+}
+
+.bottom-cta-button:hover {
+  transform: translateY(-3px);
+  background: var(--host-primary-dark);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+  .host-hero-grid {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 35px;
+  }
+
+  .host-content h1 {
+    font-size: 43px;
+  }
+
+  .host-visual {
+    min-height: 530px;
+    padding: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .host-container {
+    width: min(100% - 32px, 550px);
+  }
+
+  .host-hero {
+    padding: 42px 0 55px;
+  }
+
+  .host-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .host-content {
+    max-width: none;
+  }
+
+  .host-content h1 {
+    margin-top: 20px;
+    font-size: 42px;
+    letter-spacing: -1.8px;
+  }
+
+  .host-description {
+    font-size: 14px;
+  }
+
+  .host-benefits {
+    gap: 13px;
+  }
+
+  .host-benefit {
+    align-items: flex-start;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .host-account-card {
+    padding: 13px;
+  }
+
+  .account-verified span {
+    display: none;
+  }
+
+  .host-visual {
+    min-height: 510px;
+    padding: 20px;
+    border-radius: 23px;
+  }
+
+  .visual-main {
+    margin: 28px auto;
+  }
+
+  .visual-main h2 {
+    font-size: 30px;
+  }
+
+  .host-process-section {
+    padding: 60px 0;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .host-steps {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .host-step-card {
+    padding: 23px;
+  }
+
+  .host-bottom-section {
+    padding-bottom: 50px;
+  }
+
+  .host-bottom-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 29px 24px;
+    border-radius: 20px;
+  }
+
+  .host-bottom-banner h2 {
+    font-size: 24px;
+  }
+
+  .bottom-cta-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .host-content h1 {
+    font-size: 35px;
+  }
+
+  .host-visual {
+    padding: 15px;
+  }
+
+  .visual-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .visual-rating {
+    font-size: 9px;
+  }
+}
